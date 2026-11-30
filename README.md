@@ -3,7 +3,15 @@
 Tablero interactivo estilo Power BI para el seguimiento diario de una ejecutiva comercial: cumplimiento de la meta, plan de cierre, seguimientos del CRM, ventas, equipo y malla de turnos. Es una sola página (`index.html`) sin servidor: los archivos se leen dentro del navegador y nada se envía a internet.
 
 
-## Páginas
+## Cómo se usa
+
+1. **Inicio · Equipo.** Se sube el **archivo general** (ventas del mes con las hojas de ventas, metas y malla). Se ve el panorama del equipo: ACV y proyección del equipo, cuántos van en camino a la meta, cumplimiento de cada asesor y la tabla con cuartiles.
+2. **Elige tu nombre.** Cada asesor toca su tarjeta y entra a **su** tablero.
+3. **Sube tus seguimientos.** Dentro de tu tablero cargas el reporte de seguimientos del CRM. Solo se guarda para ti, y si el reporte es de otra persona (columna *Recurso*), no se carga.
+
+Para volver al equipo o entrar como otra persona: **Cambiar de persona** (en el menú) o toca tu nombre arriba.
+
+## Páginas de cada asesor
 
 | Página | Qué muestra |
 |---|---|
@@ -11,11 +19,18 @@ Tablero interactivo estilo Power BI para el seguimiento diario de una ejecutiva 
 | **Plan de cierre** | Simulador: porcentaje de cierre por nivel de avance y ticket promedio → cierre estimado del mes, ventas que faltan y cobertura del pipeline. Orden de llamadas sugerido. |
 | **Seguimientos** | Tira de días, filtros por estado y avance, buscador, cambio de avance y copia de IDs o de la tabla para Excel. |
 | **Ventas** | ACV por producto, grupo y modalidad, filtro por semana y detalle de ventas. |
-| **Equipo** | Cumplimiento y proyección de cada asesor, ticket, Fiscal nuevo y cuartil. |
 | **Malla de turnos** | Formato de la hoja de turnos (leyenda, cédula, nombre, turno y bloques por día) con descarga en PNG y Excel. |
 | **Pausa activa** | Respiración guiada de un minuto. |
 
 Al tocar una barra o un día del gráfico se filtran las demás visualizaciones; el filtro activo aparece arriba y se quita con ✕.
+
+> Elegir el nombre **no es un inicio de sesión con contraseña**: sirve para separar la información de cada persona en su propio navegador. Como los datos se guardan en el navegador de cada quien, nadie ve los seguimientos de otro desde su equipo.
+
+## Funciones inteligentes
+
+- **Buscador (Ctrl + K):** encuentra clientes por nombre, ID o teléfono, ventas por RFC o producto, personas del equipo y páginas. Entiende atajos como “atrasados”, “hoy”, “80”, “meta”, “fiscal”, “malla” o “equipo”.
+- **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren un panel lateral con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
+- **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, rosa: hoy, azul: programado) y la agenda muestra los atrasados y los próximos días.
 
 ## Archivos que reconoce
 
@@ -38,7 +53,7 @@ También funciona abriendo `index.html` directamente en el navegador.
 
 ## Dónde se guardan los datos
 
-- **Fuera de Claude** (GitHub Pages o archivo local): en el `localStorage` de tu navegador. Solo quedan en ese navegador y ese equipo; si borras los datos del navegador, vuelves a subir los reportes.
+- **Fuera de Claude** (GitHub Pages o archivo local): en el `localStorage` de tu navegador, separado por persona. Solo quedan en ese navegador y ese equipo; si borras los datos del navegador, vuelves a subir los reportes.
 - **Dentro de Claude** (artefacto): en la base de datos privada del artefacto, visible solo para la dueña.
 
 > ⚠️ Los reportes tienen nombres, teléfonos y RFC de clientes. No los subas al repositorio: el `.gitignore` ya excluye `.xls`, `.xlsx`, `.ods` y `.csv`. Si el repositorio es público, cualquiera puede ver lo que subas.
