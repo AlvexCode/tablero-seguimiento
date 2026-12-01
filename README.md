@@ -17,7 +17,7 @@ Para volver al equipo o entrar como otra persona: **Cambiar de persona** (en el 
 |---|---|
 | **Resumen** | Conclusiones automáticas, tarjetas con cambio frente a la carga anterior, ventas diarias + acumulado contra la meta, medidor de cumplimiento, embudo por avance, origen y antigüedad del atraso. |
 | **Plan de cierre** | Simulador: porcentaje de cierre por nivel de avance y ticket promedio → cierre estimado del mes, ventas que faltan y cobertura del pipeline. Orden de llamadas sugerido. |
-| **Seguimientos** | Tira de días, filtros por estado y avance, buscador, cambio de avance y copia de IDs o de la tabla para Excel. |
+| **Seguimientos** | Calendario y agenda, vista **por día** (tira de días) o **por avance** (tarjetas 0/5/30/80 % con atrasados y de hoy, y lista agrupada por avance), filtro de avance que se combina con fecha y estado, buscador, mover/cerrar, cambio de avance y copia de IDs o de la tabla para Excel. |
 | **Ventas** | ACV por producto, grupo y modalidad, filtro por semana y detalle de ventas. |
 | **Malla de turnos** | Vista diaria: selector de día, línea de tiempo con el bloque actual resaltado y su avance, “Ahora y lo que sigue”, tiempo por actividad y la semana completa en cuadrícula (toca un día para verlo). Descarga en PNG y Excel con el formato oficial de la hoja de turnos. |
 | **Pausa activa** | Respiración guiada de un minuto. |
@@ -32,6 +32,16 @@ Al tocar una barra o un día del gráfico se filtran las demás visualizaciones;
 - **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren un panel lateral con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
 - **Mover o cerrar seguimientos:** en la ficha de cada cliente (o con el botón *Mover / cerrar* de la tabla) puedes moverlo a mañana, a dos días, a una semana o a la fecha que elijas (sin fines de semana ni festivos), o cerrarlo como *Cerré la venta* o *Cerrado sin venta*, con una nota opcional. Atrasados, calendario, agenda y prioridades se recalculan al instante; los cerrados se ven en la pestaña *Cerrados* y se pueden reabrir. Cuando subes un reporte nuevo del CRM, si el CRM ya cambió la fecha de ese seguimiento o ya no aparece, manda lo del CRM.
 - **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, rosa: hoy, azul: programado) y la agenda muestra los atrasados y los próximos días.
+
+## Alertas de la malla
+
+En **Malla de turnos → Alertas de tu malla** toca **Activar alertas**. Te avisa cuando cambia tu bloque (“Ahora: Almuerzo”) y, si quieres, unos minutos antes (“En 5 min: Outbound”). Puedes elegir la anticipación, activar o quitar el sonido y probar con **Probar alerta**.
+
+- **En GitHub Pages / Chrome:** el navegador pide permiso para notificaciones (elige *Permitir*). Las notificaciones salen aunque estés en otra pestaña u otro programa, **mientras la pestaña del tablero siga abierta** (puede estar minimizada). Si el equipo está en reposo o el navegador está cerrado, no hay avisos.
+- **Dentro de la página:** además sale un aviso flotante con sonido y el título de la pestaña parpadea.
+- **App de escritorio de Claude:** si abres el tablero desde la app de escritorio de Claude puedes instalarlo como app; ahí las notificaciones son las del sistema.
+
+Las alertas se programan solas con la malla del día de la persona elegida; cada aviso sale una sola vez, aunque recargues la página.
 
 ## Archivos que reconoce
 
@@ -59,9 +69,15 @@ También funciona abriendo `index.html` directamente en el navegador.
 
 > ⚠️ Los reportes tienen nombres, teléfonos y RFC de clientes. No los subas al repositorio: el `.gitignore` ya excluye `.xls`, `.xlsx`, `.ods` y `.csv`. Si el repositorio es público, cualquiera puede ver lo que subas.
 
-## Ajustes
+## Meta manual
 
-En **Actualizar datos** puedes cambiar la meta mensual ACV, la meta de unidades Fiscal nuevo y los días hábiles del mes. Los días hábiles se calculan solos con los festivos de México (1 ene, 1.er lunes de feb, 3.er lunes de mar, 1 may, 16 sep, 3.er lunes de nov, 25 dic).
+Cada persona puede escribir su propia meta en **Editar meta** (en la tarjeta *Cumplimiento del mes*, en el detalle de la meta o en *Actualizar datos*):
+
+- **Meta mensual ACV (MXN)** y **meta de unidades Fiscal nuevo**: solo para esa persona; mientras existan, mandan sobre las del archivo general. La tarjeta muestra “(manual)”.
+- **Días hábiles del mes**: aplica a todo el equipo; vacío = se calculan solos con los festivos de México (1 ene, 1.er lunes de feb, 3.er lunes de mar, 1 may, 16 sep, 3.er lunes de nov, 25 dic).
+- **Usar la del archivo** quita los valores manuales y vuelve a la hoja *Check* del archivo general (si no hay meta en el archivo se usa $99,900).
+
+Antes de guardar se ve una vista previa de cómo quedan el porcentaje, la proyección y la meta diaria.
 
 ## Librerías
 
