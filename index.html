@@ -212,6 +212,32 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
 .tag.mvt{color:var(--cyan);border-color:rgba(39,215,245,.45);margin-top:3px}
 .tag.wt{color:var(--green);border-color:rgba(47,227,155,.5)}.tag.lt{color:#ff9aac;border-color:rgba(255,77,109,.5)}
 .gbtn{min-height:34px;padding:3px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
+/* malla diaria */
+.mdays{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px}
+.mday{flex:none;display:grid;justify-items:center;gap:0;min-width:84px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05)}
+.mday span{font-size:12px;color:var(--mute);text-transform:capitalize}.mday b{font:700 24px Sora,sans-serif;line-height:1.1}.mday small{font-size:11px;color:var(--mute)}
+.mday[aria-pressed=true]{background:var(--g1);border-color:transparent;box-shadow:0 8px 22px rgba(255,61,154,.35)}.mday[aria-pressed=true] span,.mday[aria-pressed=true] small{color:#fff}
+.mday.hoy:not([aria-pressed=true]){border-color:var(--pink)}
+.mtl{display:grid;gap:8px}
+.mb{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:12px;align-items:stretch}
+.mb time{font:700 17px Sora,sans-serif;white-space:nowrap;padding-top:8px;font-variant-numeric:tabular-nums}.mb time small{display:block;font:500 12px Inter,sans-serif;color:var(--mute)}
+.mbk{border-radius:14px;padding:10px 14px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 28%,transparent),color-mix(in srgb,var(--c) 6%,transparent));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);box-shadow:inset 4px 0 0 var(--c);display:grid;align-content:start;gap:6px}
+.mbt{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.mbt b{font-size:15px}.mbt span{font-size:12px;color:var(--mute)}
+.mbt em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;background:var(--c);color:#0f0b24;border-radius:99px;padding:2px 10px;box-shadow:0 0 14px var(--c)}
+.mb.past{opacity:.45}
+.mb.now .mbk{box-shadow:inset 4px 0 0 var(--c),0 0 24px color-mix(in srgb,var(--c) 45%,transparent)}
+.mb.now time{color:var(--c)}
+.mpr{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}.mpr i{display:block;height:100%;background:var(--c);border-radius:99px}
+.nows{display:grid;gap:10px}
+.nowc{border-radius:16px;padding:14px 16px;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 26%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.nowc .sub{margin:0;font-weight:600}.nowc b{display:block;font:700 22px Sora,sans-serif;margin:2px 0}.nowc small{color:var(--mute);font-size:13px}
+.nowc.nx b{font-size:18px}
+.wkg{display:grid;gap:3px;align-items:center;min-width:640px}
+.wh{font-size:11px;color:var(--mute);text-align:left}
+.wdl{min-height:30px;padding:2px 8px;font-size:12px;border-radius:8px;text-align:left;text-transform:capitalize}.wdl.on{background:var(--g1);border-color:transparent;color:#fff}
+.wc{display:block;height:24px;border-radius:4px;opacity:.75}.wc.on{opacity:1;height:30px}
+.wc.nw{outline:2px solid #fff;box-shadow:0 0 12px #fff}
+.macts label{flex:1 1 220px;max-width:320px}
 /* malla: formato de la hoja de turnos */
 .paper{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto;color-scheme:light}
 .mtop{display:flex;flex-wrap:wrap;gap:18px 70px;align-items:start;margin-bottom:26px}
@@ -249,7 +275,7 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:1100px){.s3,.s4,.s5{grid-column:span 6}.s7,.s8{grid-column:span 12}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;z-index:10;padding:10px 12px}.side nav{flex-direction:row;overflow-x:auto;margin-top:6px}.side nav a{flex:none}.side .foot{display:none}.brand small{display:none}.navh{display:none!important}.search{order:-1;flex-basis:100%;max-width:none}}
-@media(max-width:700px){.s3,.s4,.s5,.s6{grid-column:span 12}}
+@media(max-width:700px){.s3,.s4,.s5,.s6{grid-column:span 12}#mkpis{order:-2}.mnowc{order:-1}.mb{grid-template-columns:5.6em minmax(0,1fr)}}
 @media(max-width:600px){table.stk{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stk td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stk td:empty{display:none}.sum .acts{margin-left:0}.brow{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}.simr{grid-template-columns:minmax(0,1fr) 4.5em}.simr input{grid-column:1/-1;grid-row:2}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -365,8 +391,15 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
  <!-- MALLA -->
  <section class="page" id="p-malla" hidden>
   <div class="pills" id="mweeks"></div>
-  <div class="paper" id="paper"></div>
-  <div class="macts"><button id="mPng">Descargar imagen (PNG)</button><button id="mXls">Descargar Excel</button><span class="sub" id="mSt"></span></div>
+  <div class="mdays" id="mdays" role="group" aria-label="Día de la malla"></div>
+  <div class="grid">
+   <div class="kpis" id="mkpis"></div>
+   <div class="card s7"><h3><span id="mdT">Tu día</span><small>Bloques del día</small></h3><div class="mtl" id="mtl"></div></div>
+   <div class="card s5 mnowc"><h3>Ahora y lo que sigue</h3><div class="nows" id="mnow"></div><h3 style="margin-top:18px">Tiempo por actividad</h3><div class="bars" id="mmix"></div></div>
+   <div class="card s12"><h3>Semana completa <small>Toca un día para verlo en detalle</small></h3><div class="scroll" id="mweek"></div><div class="legend" id="mleg"></div></div>
+   <div class="card s12"><h3>Descargar mi malla <small>Formato oficial de la hoja de turnos</small></h3>
+    <div class="macts"><label class="slc">Cédula (opcional, solo en este navegador)<input id="ced" inputmode="numeric" placeholder="Para la descarga"></label><button id="mPng">Descargar imagen (PNG)</button><button id="mXls">Descargar Excel</button><span class="sub" id="mSt"></span></div></div>
+  </div>
  </section>
 
  <!-- PAUSA -->
@@ -904,22 +937,39 @@ function mallaWeek(){const rows=mallaRows();const wk=r=>{const d=dOf(r.f);d.setD
   const ws=[...new Set(rows.map(wk))];if(!ws.includes(mWeek))mWeek=ws.find(w=>rows.some(r=>wk(r)===w&&r.f>=HOY))||ws[ws.length-1]||'';
   return {ws,days:rows.filter(r=>wk(r)===mWeek).map(r=>({f:r.f,label:DIAL[dOf(r.f).getDay()],turno:r.turno||TURNO[dOf(r.f).getDay()]||'-',blocks:r.b}))}}
 const cedKey=()=>'ced:'+persona();
+const NC={O:'#4d8dff',A:'#2fe39b',I:'#27d7f5',E:'#ff3d9a',S:'#ff8a3d',D:'#9b5cff',R:'#ffc542'};
+const ncol=c=>NC[c]||'#8a83b8';
+const hm12=m=>{const h=Math.floor(m/60);return ((h%12)||12)+':'+pad(m%60)+' '+(h>=12?'p. m.':'a. m.')};
+const durT=m=>{const h=Math.floor(m/60),r=m%60;return (h?h+' h':'')+(h&&r?' ':'')+(r?r+' min':'')||'0 min'};
+let mDay='';
 function renderMalla(){
   const {ws,days}=mallaWeek();
   $('mweeks').innerHTML=ws.length>1?ws.map(w=>`<button data-w="${w}" aria-pressed="${w===mWeek}">Semana del ${esc(fmt(w))}</button>`).join(''):'';
-  if(!days.length){$('paper').innerHTML='<p style="margin:0">'+(S.malla?'No encontré a este ejecutivo en la malla cargada.':'Sube la malla de turnos (viene en el archivo de ventas o como CSV).')+'</p>';$('mPng').disabled=$('mXls').disabled=true;return}
-  $('mPng').disabled=$('mXls').disabled=false;
-  let ced='';try{ced=localStorage.getItem(cedKey())||''}catch(e){}
-  const nm=now.getHours()*60+now.getMinutes(),rows=Math.max(13,...days.map(d=>d.blocks.length));
-  const leg=`<table class="xl leg">${LEG.map(([t,k])=>`<tr><td>${t}</td><td style="background:${COL[k]};color:${fgOf(k)}">${k}</td></tr>`).join('')}</table>`;
-  const idt=`<table class="xl idt" style="margin-top:20px"><tr><td>Cédula</td><td><input id="ced" inputmode="numeric" placeholder="-" value="${esc(ced)}" aria-label="Cédula"></td></tr><tr><td>Nombre</td><td>${esc(persona())}</td></tr></table>`;
-  const dt=days.map(d=>{const today=d.f===HOY;return `<table class="xl dayt ${today?'today':''}"><colgroup><col style="width:66px"><col style="width:96px"><col style="width:124px"><col style="width:124px"></colgroup>
-   <tr><td class="dnm" colspan="2">${esc(d.label)}${today?' · HOY':''}</td><td class="tu">TURNO</td><td class="tc">${esc(d.turno)}</td></tr>
-   <tr><th>BLOQUE</th><th>ACTIVIDAD</th><th>HORA INICIO</th><th>HORA FIN</th></tr>
-   ${Array.from({length:rows},(_,k)=>{const b=d.blocks[k],on=b&&today&&nm>=b.s&&nm<b.e;return `<tr class="${on?'now':''}" ${b?`title="${esc(ACT[b.c]||b.c)}"`:''}><td>${k+1}</td><td class="a" style="${b?`background:${COL[b.c]||'#ddd'};color:${fgOf(b.c)}`:''}">${b?esc(b.c):'-'}</td><td>${b?hm(b.s):'-'}</td><td>${b?hm(b.e):'-'}</td></tr>`}).join('')}</table>`}).join('');
-  $('paper').innerHTML=`<div class="mtop"><div>${leg}</div><div>${idt}</div></div><div class="days">${dt}</div>`;
-  $('ced').addEventListener('input',e=>{try{localStorage.setItem(cedKey(),e.target.value.trim())}catch(_){}});
-  const dd=days.find(r=>r.f===HOY);if(dd){const nx=dd.blocks.find(b=>b.s>nm&&b.c==='A');$('pnext').textContent=nx?'Tu almuerzo hoy es a las '+hm(nx.s)+'; una pausa corta antes de ese bloque ayuda a cerrar la mañana.':''}
+  const has=!!days.length;['mkpis','mtl','mnow','mmix','mweek','mleg'].forEach(i=>$(i).innerHTML='');$('mPng').disabled=$('mXls').disabled=!has;
+  if(!has){$('mdays').innerHTML='';$('mtl').innerHTML='<div class="empty">'+(S.malla?'No encontré a esta persona en la malla cargada.':'Sube el archivo general del equipo (trae la hoja de la malla).')+'</div>';$('mdT').textContent='Tu día';return}
+  if(!days.some(d=>d.f===mDay))mDay=(days.find(d=>d.f===HOY)||days.find(d=>d.f>HOY)||days[0]).f;
+  const nm=now.getHours()*60+now.getMinutes(),dd=days.find(d=>d.f===mDay),isToday=mDay===HOY;
+  $('mdays').innerHTML=days.map(d=>{const dt=dOf(d.f);return `<button class="mday ${d.f===HOY?'hoy':''}" data-md="${d.f}" aria-pressed="${d.f===mDay}"><span>${SEM[dt.getDay()]}</span><b>${dt.getDate()}</b><small>${esc(d.turno)}${d.f===HOY?' · hoy':''}</small></button>`}).join('');
+  const b=dd.blocks,ini=b.length?b[0].s:0,fin=b.length?b[b.length-1].e:0,mins={};b.forEach(x=>mins[x.c]=(mins[x.c]||0)+(x.e-x.s));
+  const alm=b.find(x=>x.c==='A'),cur=isToday?b.find(x=>nm>=x.s&&nm<x.e):null,next=isToday?b.find(x=>x.s>nm):null;
+  $('mdT').textContent=`${DIAL[dOf(mDay).getDay()].charAt(0)+DIAL[dOf(mDay).getDay()].slice(1).toLowerCase()} ${fmt(mDay)}`+(isToday?' · hoy':'');
+  $('mkpis').innerHTML=kpi('Turno',dd.turno,b.length?hm12(ini)+' a '+hm12(fin):'sin bloques','var(--violet)')+kpi('Outbound',durT(mins.O||0),'tiempo de llamadas salientes','#4d8dff')+kpi('Seguimientos',durT(mins.S||0),'para trabajar tu cartera','#ff8a3d')+kpi('Almuerzo',alm?hm12(alm.s):'—',alm?durT(alm.e-alm.s):'sin almuerzo en la malla','#2fe39b');
+  const tot=Math.max(1,fin-ini);
+  $('mtl').innerHTML=b.map(x=>{const st=isToday?(nm>=x.e?'past':nm>=x.s?'now':'fut'):'',pr=st==='now'?Math.round((nm-x.s)/(x.e-x.s)*100):0,h=Math.max(58,Math.round((x.e-x.s)/tot*560));
+    return `<div class="mb ${st}" style="--c:${ncol(x.c)};min-height:${h}px"><time>${esc(hm12(x.s))}<small>a ${esc(hm12(x.e))}</small></time><div class="mbk"><div class="mbt"><b>${esc(ACT[x.c]||x.c)}</b><span>${esc(durT(x.e-x.s))}</span>${st==='now'?'<em>Ahora</em>':''}</div>${st==='now'?`<div class="mpr"><i style="width:${pr}%"></i></div><small class="sub">Faltan ${esc(durT(x.e-nm))}</small>`:''}</div></div>`}).join('')||'<div class="empty">Sin bloques este día.</div>';
+  $('mnow').innerHTML=isToday?(cur?`<div class="nowc" style="--c:${ncol(cur.c)}"><span class="sub">Ahora</span><b>${esc(ACT[cur.c]||cur.c)}</b><small>hasta ${esc(hm12(cur.e))} · faltan ${esc(durT(cur.e-nm))}</small></div>`:`<div class="nowc" style="--c:var(--mute)"><span class="sub">Ahora</span><b>${nm<ini?'Tu turno aún no empieza':'Tu turno terminó'}</b><small>${nm<ini?'empieza a las '+esc(hm12(ini)):'buen trabajo hoy'}</small></div>`)+(next?`<div class="nowc nx" style="--c:${ncol(next.c)}"><span class="sub">Sigue</span><b>${esc(ACT[next.c]||next.c)}</b><small>a las ${esc(hm12(next.s))} · en ${esc(durT(next.s-nm))}</small></div>`:'')
+    :`<div class="nowc" style="--c:var(--violet)"><span class="sub">${mDay<HOY?'Día pasado':'Día próximo'}</span><b>${b.length?'Empiezas con '+esc(ACT[b[0].c]||b[0].c):'Sin bloques'}</b><small>${b.length?'a las '+esc(hm12(ini))+' · terminas a las '+esc(hm12(fin)):''}</small></div>`;
+  const mx=Object.entries(mins).sort((a,c)=>c[1]-a[1]);
+  $('mmix').innerHTML=mx.map(([c,v])=>`<div class="brow"><span class="l">${esc(ACT[c]||c)}</span><span class="bt"><i style="width:${v/mx[0][1]*100}%;background:${ncol(c)};color:${ncol(c)}"></i></span><span class="v">${esc(durT(v))}</span></div>`).join('');
+  const sl=[];days.forEach(d=>d.blocks.forEach(x=>{sl.push(x.s,x.e)}));const m0=Math.min(...sl),m1=Math.max(...sl),n=(m1-m0)/15;
+  let g=`<div class="wkg" style="grid-template-columns:5.2em repeat(${n},minmax(6px,1fr))"><span></span>`;
+  for(let i=0;i<n;i++){const m=m0+i*15;g+=`<span class="wh">${m%60===0?esc(String((Math.floor(m/60)%12)||12)):''}</span>`}
+  days.forEach(d=>{g+=`<button class="wdl ${d.f===mDay?'on':''}" data-md="${d.f}">${SEM[dOf(d.f).getDay()]} ${dOf(d.f).getDate()}</button>`;
+    for(let i=0;i<n;i++){const m=m0+i*15,x=d.blocks.find(x=>m>=x.s&&m<x.e),nowc=d.f===HOY&&nm>=m&&nm<m+15;g+=`<i class="wc ${d.f===mDay?'on':''} ${nowc?'nw':''}" style="background:${x?ncol(x.c):'rgba(255,255,255,.04)'}" title="${esc(hm12(m)+(x?' · '+(ACT[x.c]||x.c):''))}"></i>`}});
+  $('mweek').innerHTML=g+'</div>';
+  const used=[...new Set(days.flatMap(d=>d.blocks.map(x=>x.c)))];$('mleg').innerHTML=used.map(c=>`<span><i style="background:${ncol(c)};box-shadow:0 0 8px ${ncol(c)}"></i>${esc(ACT[c]||c)}</span>`).join('');
+  let ced='';try{ced=localStorage.getItem(cedKey())||''}catch(e){}if(document.activeElement!==$('ced'))$('ced').value=ced;
+  if(dd&&isToday){const nx=b.find(x=>x.s>nm&&x.c==='A');$('pnext').textContent=nx?'Tu almuerzo hoy es a las '+hm12(nx.s)+'; una pausa corta antes de ese bloque ayuda a cerrar la mañana.':''}
 }
 function drawMalla(){
   const {days}=mallaWeek(),name=persona();let ced='';try{ced=localStorage.getItem(cedKey())||''}catch(e){}
@@ -1013,7 +1063,10 @@ document.addEventListener('change',e=>{const s=e.target.closest('.avsel');if(!s)
   if(s.value===r.av)delete S.av[r.id];else S.av[r.id]={v:s.value,base:r.av};save('av');renderAll();toast('Avance actualizado')});
 $('cpIds').addEventListener('click',()=>copy(actual.map(r=>r.id).join('\n'),actual.length+' IDs copiados'));
 $('cpTab').addEventListener('click',()=>copy(['ID\tCuenta\tContacto\tTeléfono\tDescripción\tOrigen\tCreado\tFecha inicio\tDías atraso\tAvance\tGestión',...actual.map(r=>[r.id,r.cuenta,r.contacto,r.tel,r.desc,r.origen,fmtL(r.creado),fmtL(r.inicio),Math.max(dias(r.inicio),0),avOf(r)+' % '+(AVN[avOf(r)]||''),r.cl?(r.cl==='ganado'?'Venta cerrada':'Cerrado sin venta'):r.mov?'Movido desde '+fmtL(r.ini0):''].join('\t'))].join('\n'),'Tabla copiada'));
-$('mweeks').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;mWeek=b.dataset.w;renderMalla()});
+$('mweeks').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;mWeek=b.dataset.w;mDay='';renderMalla()});
+$('p-malla').addEventListener('click',e=>{const b=e.target.closest('[data-md]');if(!b)return;mDay=b.dataset.md;renderMalla()});
+$('ced').addEventListener('input',e=>{try{localStorage.setItem(cedKey(),e.target.value.trim())}catch(_){}});
+setInterval(()=>{if(location.hash==='#malla'&&CUR){now.setTime(Date.now());renderMalla()}},60000);
 $('mPng').addEventListener('click',()=>{$('mSt').textContent='Generando imagen…';drawMalla().toBlob(b=>saveBlob(b,mName('png')),'image/png')});
 $('mXls').addEventListener('click',async()=>{$('mSt').textContent='Generando Excel…';try{await saveBlob(await mallaExcel(),mName('xlsx'))}catch(e){$('mSt').textContent='No pude generar el Excel: '+(e&&e.message||e)}});
 window.addEventListener('hashchange',route);

@@ -19,7 +19,7 @@ Para volver al equipo o entrar como otra persona: **Cambiar de persona** (en el 
 | **Plan de cierre** | Simulador: porcentaje de cierre por nivel de avance y ticket promedio → cierre estimado del mes, ventas que faltan y cobertura del pipeline. Orden de llamadas sugerido. |
 | **Seguimientos** | Tira de días, filtros por estado y avance, buscador, cambio de avance y copia de IDs o de la tabla para Excel. |
 | **Ventas** | ACV por producto, grupo y modalidad, filtro por semana y detalle de ventas. |
-| **Malla de turnos** | Formato de la hoja de turnos (leyenda, cédula, nombre, turno y bloques por día) con descarga en PNG y Excel. |
+| **Malla de turnos** | Vista diaria: selector de día, línea de tiempo con el bloque actual resaltado y su avance, “Ahora y lo que sigue”, tiempo por actividad y la semana completa en cuadrícula (toca un día para verlo). Descarga en PNG y Excel con el formato oficial de la hoja de turnos. |
 | **Pausa activa** | Respiración guiada de un minuto. |
 
 Al tocar una barra o un día del gráfico se filtran las demás visualizaciones; el filtro activo aparece arriba y se quita con ✕.
