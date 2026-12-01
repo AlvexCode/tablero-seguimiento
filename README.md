@@ -30,6 +30,7 @@ Al tocar una barra o un día del gráfico se filtran las demás visualizaciones;
 
 - **Buscador (Ctrl + K):** encuentra clientes por nombre, ID o teléfono, ventas por RFC o producto, personas del equipo y páginas. Entiende atajos como “atrasados”, “hoy”, “80”, “meta”, “fiscal”, “malla” o “equipo”.
 - **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren un panel lateral con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
+- **Mover o cerrar seguimientos:** en la ficha de cada cliente (o con el botón *Mover / cerrar* de la tabla) puedes moverlo a mañana, a dos días, a una semana o a la fecha que elijas (sin fines de semana ni festivos), o cerrarlo como *Cerré la venta* o *Cerrado sin venta*, con una nota opcional. Atrasados, calendario, agenda y prioridades se recalculan al instante; los cerrados se ven en la pestaña *Cerrados* y se pueden reabrir. Cuando subes un reporte nuevo del CRM, si el CRM ya cambió la fecha de ese seguimiento o ya no aparece, manda lo del CRM.
 - **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, rosa: hoy, azul: programado) y la agenda muestra los atrasados y los próximos días.
 
 ## Archivos que reconoce

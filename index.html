@@ -196,6 +196,22 @@ td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl span{flex:1;height:4px;background:var(--g1);border-radius:99px}
 .tl i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 10px var(--pink);flex:none}
 .tll{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+/* gestión de seguimientos */
+.gest{display:grid;gap:10px;padding:14px;border-radius:16px;background:rgba(155,92,255,.1);border:1px solid rgba(155,92,255,.35)}
+.gest h4{margin:0;color:#fff;font-size:14px}
+.mvq{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mvq .sub{margin:0;width:4.2em}
+.mvq button{min-height:38px;border-radius:99px;font-size:13px}
+.mvrow{display:flex;gap:8px;flex-wrap:wrap}.mvrow input{flex:1 1 150px}
+button.won{background:linear-gradient(90deg,#16c784,#2fe39b);border-color:transparent;color:#05261a}
+button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
+.ban{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 12px;border-radius:12px;font-size:14px}
+.ban button{margin-left:auto;min-height:32px;padding:2px 12px;border-radius:99px;font-size:13px}
+.ban.mv{background:rgba(39,215,245,.14);border:1px solid rgba(39,215,245,.45)}
+.ban.ok{background:rgba(47,227,155,.14);border:1px solid rgba(47,227,155,.5)}
+.ban.ko{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.45)}
+.tag.mvt{color:var(--cyan);border-color:rgba(39,215,245,.45);margin-top:3px}
+.tag.wt{color:var(--green);border-color:rgba(47,227,155,.5)}.tag.lt{color:#ff9aac;border-color:rgba(255,77,109,.5)}
+.gbtn{min-height:34px;padding:3px 12px;border-radius:99px;font-size:12px;white-space:nowrap}
 /* malla: formato de la hoja de turnos */
 .paper{background:#fff;color:#000;border:1px solid var(--line);border-radius:16px;padding:18px;overflow-x:auto;color-scheme:light}
 .mtop{display:flex;flex-wrap:wrap;gap:18px 70px;align-items:start;margin-bottom:26px}
@@ -479,12 +495,12 @@ function nthMon(y,m,n){const d=new Date(Date.UTC(y,m,1));const off=(8-d.getUTCDa
 function feriados(y){return new Set([`${y}-01-01`,nthMon(y,1,1),nthMon(y,2,3),`${y}-05-01`,`${y}-09-16`,nthMon(y,10,3),`${y}-12-25`])}
 function habiles(ym){const[y,m]=ym.split('-').map(Number),fe=feriados(y),out=[];for(let d=1;d<=31;d++){const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1)break;const w=dt.getUTCDay(),iso=isoUTC(dt);if(w&&w<6&&!fe.has(iso))out.push(iso)}return out}
 
-let S={seg:null,ventas:null,check:null,malla:null,cfg:{},av:{},hist:[],sim:{}};
-let DB=null;const GDOCS=['ventas','check','malla','cfg'],PDOCS=['seg','av','hist','sim'];const pend={};
+let S={seg:null,ventas:null,check:null,malla:null,cfg:{},av:{},hist:[],sim:{},act:{}};
+let DB=null;const GDOCS=['ventas','check','malla','cfg'],PDOCS=['seg','av','hist','sim','act'];const pend={};
 let CUR='';try{CUR=localStorage.getItem('tab_persona')||''}catch(e){}
 const slug=p=>norm(p).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80)||'sin-nombre';
 const keyOf=k=>PDOCS.includes(k)?k+'__'+slug(CUR):k;
-const blank=k=>({cfg:{},av:{},hist:[],sim:{}})[k]??null;
+const blank=k=>({cfg:{},av:{},hist:[],sim:{},act:{}})[k]??null;
 let F={prod:'',grupo:'',day:'',origen:'',av:'',est:'',age:'',fecha:'',hasta:false,q:''};
 function lsSave(k){if(PDOCS.includes(k)&&!CUR)return;try{localStorage.setItem('tab_'+keyOf(k),JSON.stringify(S[k]))}catch(e){}}
 function lsLoad(keys){for(const k of keys){S[k]=blank(k);if(PDOCS.includes(k)&&!CUR)continue;try{const v=localStorage.getItem('tab_'+keyOf(k));if(v)S[k]=JSON.parse(v)||blank(k)}catch(e){}}}
@@ -526,6 +542,7 @@ async function handleFiles(files,logId){
         if(!CUR)log.push(`<span class="late">${esc(f.name)}: es un reporte de seguimientos. Primero elige tu nombre y súbelo dentro de tu tablero.</span>`);
         else if(res.recurso&&!same(res.recurso,CUR))log.push(`<span class="late">${esc(f.name)}: este reporte es de ${esc(res.recurso)}, no de ${esc(CUR)}. No lo cargué.</span>`);
         else{for(const id in S.av){const n=res.seg.find(r=>r.id===id);if(!n||n.av!==S.av[id].base)delete S.av[id]}
+        let mvU=0,clU=0;for(const id in (S.act||{})){const n=res.seg.find(r=>r.id===id),a=S.act[id];if(!n||n.inicio!==a.base){if(a.mv)mvU++;if(a.cl)clU++;delete S.act[id]}}save('act');if(mvU||clU)got.push(`el CRM ya actualizó ${mvU+clU} que tenías marcados`);
         S.seg={rows:res.seg,file:f.name,at:HOY,recurso:res.recurso||''};save('seg');save('av');got.push(res.seg.length+' seguimientos')}}
       if(res.ventas){S.ventas={rows:res.ventas,file:f.name,at:HOY};save('ventas');got.push(res.ventas.length+' ventas')}
       if(res.check){S.check={...res.check,file:f.name,at:HOY};save('check');got.push('metas de '+res.check.rows.length+' asesores')}
@@ -540,7 +557,15 @@ async function handleFiles(files,logId){
 /* ---------- modelo ---------- */
 const persona=()=>CUR;
 const avOf=r=>S.av[r.id]?S.av[r.id].v:r.av;
-const segRows=()=>S.seg?S.seg.rows:[];
+const actOf=id=>(S.act||{})[id]||null;
+function segAll(){return (S.seg?S.seg.rows:[]).map(r=>{const a=actOf(r.id);return a?{...r,inicio:a.mv||r.inicio,ini0:r.inicio,mov:!!a.mv,cl:a.cl||'',act:a}:r})}
+const segRows=()=>segAll().filter(r=>!r.cl);
+const segClosed=()=>segAll().filter(r=>r.cl);
+function addHab(from,n){const d=dOf(from);let k=0,fe=feriados(d.getFullYear());while(k<n){d.setDate(d.getDate()+1);const iso=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());if(d.getFullYear()!==+iso.slice(0,4))fe=feriados(d.getFullYear());const w=d.getDay();if(w&&w<6&&!feriados(d.getFullYear()).has(iso))k++}return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+let dwSeg='';
+function actSet(id,patch){const r=(S.seg?S.seg.rows:[]).find(x=>x.id===id);if(!r)return;const cur=actOf(id)||{base:r.inicio,log:[]};const a={...cur,...patch,at:HOY};
+  a.log=(cur.log||[]).concat({d:HOY,t:patch.mv?'mv':patch.cl?'cl':'re',v:patch.mv||patch.cl||''}).slice(-20);
+  if(!a.mv&&!a.cl){delete S.act[id]}else S.act[id]=a;save('act');renderAll();if(F.est&&!segRows().length)F.est=''}
 function estado(r){const d=dias(r.inicio);return d>0?'atr':d===0?'hoy':'prox'}
 const AGES=[['hoy','Hoy',0,0],['1-3','1 a 3 días',1,3],['4-7','4 a 7 días',4,7],['8-14','8 a 14 días',8,14],['15+','Más de 14',15,1e9]];
 const ageOf=r=>{const d=dias(r.inicio);const a=AGES.find(x=>d>=x[2]&&d<=x[3]);return a?a[0]:'prox'};
@@ -668,6 +693,15 @@ let dwOpen=null;
 function openDw(k,t,s,body){$('dwK').textContent=k;$('dwT').textContent=t;$('dwS').textContent=s||'';$('dwB').innerHTML=body;$('scrim').hidden=false;const d=$('drawer');d.classList.add('on');d.setAttribute('aria-hidden','false');dwOpen=document.activeElement;setTimeout(()=>$('dwX').focus(),50)}
 function closeDw(){const d=$('drawer');if(!d.classList.contains('on'))return;d.classList.remove('on');d.setAttribute('aria-hidden','true');$('scrim').hidden=true;if(dwOpen&&dwOpen.focus)try{dwOpen.focus()}catch(e){}}
 const stat=(l,v)=>`<div><span>${esc(l)}</span><b>${esc(v)}</b></div>`;
+function gestion(r){
+  const a=r.act||{},m1=addHab(HOY,1),m2=addHab(HOY,2),m5=addHab(HOY,5),nt=a.nota||'';
+  const ban=r.cl?`<div class="ban ${r.cl==='ganado'?'ok':'ko'}"><b>${r.cl==='ganado'?'Venta cerrada':'Cerrado sin venta'}</b> el ${esc(fmt(a.at))}${nt?' · '+esc(nt):''}<button data-reopen>Reabrir</button></div>`
+    :r.mov?`<div class="ban mv"><b>Movido</b> del ${esc(fmt(r.ini0))} al ${esc(fmt(r.inicio))}${nt?' · '+esc(nt):''}<button data-undo>Deshacer</button></div>`:'';
+  return `<div class="gest"><h4>Gestión del seguimiento</h4>${ban}
+   ${r.cl?'':`<div class="mvq"><span class="sub">Mover a</span><button data-mv="${m1}">Mañana · ${esc(SEM[dOf(m1).getDay()]+' '+dOf(m1).getDate())}</button><button data-mv="${m2}">${esc(SEM[dOf(m2).getDay()]+' '+dOf(m2).getDate())}</button><button data-mv="${m5}">En una semana</button></div>
+   <div class="mvrow"><input type="date" id="mvD" min="${HOY}" value="${esc(r.mov?r.inicio:m1)}" aria-label="Nueva fecha"><button class="pri" data-mvgo>Mover a esta fecha</button></div>
+   <div class="mvq"><span class="sub">Cerrar</span><button class="won" data-cl="ganado">Cerré la venta</button><button class="lost" data-cl="perdido">Cerrado sin venta</button></div>`}
+   <label class="slc">Nota (opcional, se guarda con la acción)<input id="mvN" maxlength="140" placeholder="Ej. pidió llamar después de las 11" value="${esc(nt)}"></label></div>`}
 const segItems=rows=>rows.length?`<div class="its">${rows.map(r=>{const d=dias(r.inicio),a=avOf(r);return `<button class="it" data-seg="${esc(r.id)}"><b>${esc(r.cuenta)}</b><span>${esc(r.contacto)} · ${esc(r.tel)} · ${d>0?d+(d===1?' día de atraso':' días de atraso'):d===0?'para hoy':'en '+(-d)+' días'}</span><em class="c${esc(a)}">${esc(a)} %</em></button>`}).join('')}</div>`:'<div class="empty">No hay seguimientos aquí.</div>';
 const ventaItems=rows=>rows.length?`<div class="tw scroll"><table><thead><tr><th>Fecha</th><th>Producto</th><th>RFC</th><th class="n">ACV</th></tr></thead><tbody>${rows.slice().sort((a,b)=>b.fr.localeCompare(a.fr)).map(x=>`<tr><td style="white-space:nowrap">${esc(fmt(x.fr))}</td><td><b>${esc(x.prod)}</b><br><span class="sub">${esc(x.det)}</span></td><td>${esc(x.rfc)}</td><td class="n">${esc(money(x.acv))}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Sin ventas aquí.</div>';
 const miniBars=(arr,col)=>{const mx=arr.length?arr[0][1]:1;return `<div class="bars">${arr.map(([l,v])=>`<div class="brow"><span class="l">${esc(l)}</span><span class="bt"><i style="width:${v/mx*100}%;background:${col};color:${col}"></i></span><span class="v">${esc(kmoney(v))}</span></div>`).join('')}</div>`};
@@ -675,12 +709,13 @@ const aggBy=(rows,k)=>{const m={};rows.forEach(x=>{const n=x[k]||'Sin dato';m[n]
 const sortPrio=rows=>rows.slice().sort((a,b)=>(+avOf(b))-(+avOf(a))||a.inicio.localeCompare(b.inicio));
 function drill(kind,val){
   const p=persona(),c=calc(p),seg=segRows(),unid=+S.cfg.unid||12;
-  if(kind==='seg'){const r=seg.find(x=>x.id===val);if(!r)return;const d=dias(r.inicio),a=avOf(r),lv=[...new Set(['0','5','30','80',r.av,a])].sort((x,y)=>x-y);
+  if(kind==='seg'){const r=segAll().find(x=>x.id===val);if(!r)return;dwSeg=r.id;const d=dias(r.inicio),a=avOf(r),lv=[...new Set(['0','5','30','80',r.av,a])].sort((x,y)=>x-y);
     const span=Math.max(1,dias(r.creado||r.inicio)),pos=Math.min(100,Math.max(0,(dias(r.creado||r.inicio)-Math.max(d,0))/span*100));
     const ficha=[r.cuenta,'Contacto: '+r.contacto,'Teléfono: '+r.tel,'ID: '+r.id,'Avance: '+a+' % '+(AVN[a]||''),'Fecha inicio: '+fmtL(r.inicio),'Origen: '+r.origen,'Descripción: '+r.desc].join('\n');
     openDw('CLIENTE · ID '+r.id,r.cuenta,(/lead/i.test(r.desc)?'Lead automático':'Seguimiento comercial')+' · '+r.origen,
      `<div class="st">${stat('Avance',a+' %')}${stat(d>0?'Días de atraso':'Programado',d>0?String(d):d===0?'Hoy':'En '+(-d)+' d')}${stat('Fecha inicio',fmt(r.inicio))}</div>
       <div><div class="tl"><i></i><span></span><i></i><span style="background:${d>0?'linear-gradient(90deg,#ff3d9a,#ff4d6d)':'var(--soft)'}"></span><i style="background:${d>0?'#ff4d6d':'#fff'}"></i></div><div class="tll"><span>Creado ${esc(fmt(r.creado))}</span><span>Inicio ${esc(fmt(r.inicio))}</span><span>Hoy ${esc(fmt(HOY))}</span></div></div>
+      ${gestion(r)}
       <dl class="kv"><dt>Contacto</dt><dd>${esc(r.contacto)}</dd><dt>Teléfono</dt><dd>${esc(r.tel)}</dd><dt>Descripción</dt><dd>${esc(r.desc)}</dd><dt>Origen</dt><dd>${esc(r.origen)}</dd><dt>Avance en CRM</dt><dd>${esc(r.avTxt||r.av+' %')}</dd></dl>
       <label class="slc">Cambiar avance<select class="avsel c${esc(a)}" data-id="${esc(r.id)}">${lv.map(v=>`<option value="${esc(v)}" ${a===v?'selected':''}>${esc(v)} % ${esc(AVN[v]||'')}</option>`).join('')}</select></label>
       <div class="acts2"><button class="pri" data-copy="${esc(r.tel)}" data-msg="Teléfono copiado">Copiar teléfono</button><button data-copy="${esc(r.id)}" data-msg="ID copiado">Copiar ID</button><button data-copy="${esc(ficha)}" data-msg="Ficha copiada">Copiar ficha</button></div>`);return}
@@ -713,6 +748,11 @@ document.addEventListener('click',e=>{
   const en=t.closest('[data-enter]');if(en){closeDw();enter(en.dataset.enter);return}
   const go=t.closest('[data-go]');if(go){closeDw();location.hash=go.dataset.go;return}
   const cd=t.closest('.cd.has');if(cd){drill('cal',cd.dataset.d);return}
+  const nota=()=>($('mvN')&&$('mvN').value.trim())||'';
+  const mv=t.closest('[data-mv]');if(mv&&dwSeg){actSet(dwSeg,{mv:mv.dataset.mv,cl:'',nota:nota()});toast('Movido al '+SEM[dOf(mv.dataset.mv).getDay()]+' '+fmt(mv.dataset.mv));drill('seg',dwSeg);return}
+  const mg=t.closest('[data-mvgo]');if(mg&&dwSeg){const v=$('mvD').value;if(!v||v<HOY){toast('Elige una fecha desde hoy');return}actSet(dwSeg,{mv:v,cl:'',nota:nota()});toast('Movido al '+SEM[dOf(v).getDay()]+' '+fmt(v));drill('seg',dwSeg);return}
+  const cl=t.closest('[data-cl]');if(cl&&dwSeg){actSet(dwSeg,{cl:cl.dataset.cl,nota:nota()});toast(cl.dataset.cl==='ganado'?'¡Venta cerrada!':'Marcado como cerrado sin venta');drill('seg',dwSeg);return}
+  const un=t.closest('[data-undo],[data-reopen]');if(un&&dwSeg){actSet(dwSeg,{mv:'',cl:''});toast(un.hasAttribute('data-undo')?'Movimiento deshecho':'Seguimiento reabierto');drill('seg',dwSeg);return}
 });
 $('dwX').addEventListener('click',closeDw);$('scrim').addEventListener('click',closeDw);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('qsr').hidden){$('qsr').hidden=true;$('qs').blur();return}closeDw()}
@@ -801,24 +841,24 @@ function renderPlan(){
 
 /* ---------- seguimientos ---------- */
 function segTable(rows,num){
-  return `<table class="stk"><thead><tr>${num?'<th>#</th>':''}<th>ID</th><th>Cuenta</th><th>Contacto</th><th>Descripción</th><th>Origen</th><th>Fecha inicio</th><th>Atraso</th><th>Avance</th></tr></thead><tbody>${rows.map((r,i)=>{const d=dias(r.inicio),a=avOf(r),lead=/lead/i.test(r.desc);
+  return `<table class="stk"><thead><tr>${num?'<th>#</th>':''}<th>ID</th><th>Cuenta</th><th>Contacto</th><th>Descripción</th><th>Origen</th><th>Fecha inicio</th><th>${rows.some(r=>r.cl)?'Estado':'Atraso'}</th><th>Avance</th><th></th></tr></thead><tbody>${rows.map((r,i)=>{const d=dias(r.inicio),a=avOf(r),lead=/lead/i.test(r.desc);
    const lv=[...new Set(['0','5','30','80',r.av,a])].sort((x,y)=>x-y);
-   return `<tr>${num?`<td class="n"><b>${i+1}</b></td>`:''}<td>${esc(r.id)}</td><td><button class="lnk" data-seg="${esc(r.id)}">${esc(r.cuenta)}</button><br><span class="tag">${lead?'Lead automático':'Seguimiento'}</span></td><td>${esc(r.contacto)}<br><span class="sub">${esc(r.tel)}</span></td><td>${esc(r.desc)}</td><td>${esc(r.origen)}</td><td style="white-space:nowrap">${esc(fmtL(r.inicio))}</td><td class="${d>0?'late':''}" style="white-space:nowrap">${d>0?d+(d===1?' día':' días'):d===0?'Hoy':'En '+(-d)+' d'}</td><td><select class="avsel c${esc(a)}" data-id="${esc(r.id)}" aria-label="Avance ${esc(r.cuenta)}">${lv.map(v=>`<option value="${esc(v)}" ${a===v?'selected':''}>${esc(v)} % ${esc(AVN[v]||'')}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table>`;
+   return `<tr>${num?`<td class="n"><b>${i+1}</b></td>`:''}<td>${esc(r.id)}</td><td><button class="lnk" data-seg="${esc(r.id)}">${esc(r.cuenta)}</button><br><span class="tag">${lead?'Lead automático':'Seguimiento'}</span></td><td>${esc(r.contacto)}<br><span class="sub">${esc(r.tel)}</span></td><td>${esc(r.desc)}</td><td>${esc(r.origen)}</td><td style="white-space:nowrap">${esc(fmtL(r.inicio))}${r.mov?`<br><span class="tag mvt">Movido · antes ${esc(fmt(r.ini0))}</span>`:''}</td><td class="${!r.cl&&d>0?'late':''}" style="white-space:nowrap">${r.cl?`<span class="tag ${r.cl==='ganado'?'wt':'lt'}">${r.cl==='ganado'?'Venta cerrada':'Sin venta'}</span>`:d>0?d+(d===1?' día':' días'):d===0?'Hoy':'En '+(-d)+' d'}</td><td><select class="avsel c${esc(a)}" data-id="${esc(r.id)}" aria-label="Avance ${esc(r.cuenta)}">${lv.map(v=>`<option value="${esc(v)}" ${a===v?'selected':''}>${esc(v)} % ${esc(AVN[v]||'')}</option>`).join('')}</select></td><td><button class="gbtn" data-seg="${esc(r.id)}">${r.cl?'Ver':'Mover / cerrar'}</button></td></tr>`}).join('')}</tbody></table>`;
 }
 let actual=[];
 function renderSeg(){
-  const seg=segF('av'),f=$('fecha').value,h=$('hasta').checked,q=norm($('q').value);
+  const seg=F.est==='cer'?segClosed():segF('av'),f=$('fecha').value,h=$('hasta').checked,q=norm($('q').value);
   const c={};seg.forEach(r=>c[r.inicio]=(c[r.inicio]||0)+1);const keys=Object.keys(c).sort(),mx=Math.max(1,...Object.values(c));
   $('strip').innerHTML=keys.map(k=>{const dt=dOf(k);return `<button class="day ${k<HOY?'past':''}" data-f="${k}" aria-pressed="${k===f}" title="${esc(fmtL(k))}: ${c[k]}">${SEM[dt.getDay()]}<b>${dt.getDate()}</b><span class="bar"><i style="height:${c[k]/mx*100}%"></i></span>${c[k]}</button>`}).join('');
   const base=seg.filter(r=>(!f||(h?r.inicio<=f:r.inicio===f))&&(!q||norm(r.id+' '+r.cuenta+' '+r.contacto+' '+r.tel+' '+r.desc).includes(q)));
-  const ce={atr:0,hoy:0,prox:0};base.forEach(r=>ce[estado(r)]++);
-  $('estados').innerHTML=[['','Todos',base.length],['atr','Atrasados',ce.atr],['hoy','Hoy',ce.hoy],['prox','Próximos',ce.prox]].map(([v,l,n])=>`<button data-e="${v}" aria-pressed="${F.est===v}">${l}: ${n}</button>`).join('');
-  const b2=base.filter(r=>!F.est||estado(r)===F.est);const ca={};b2.forEach(r=>ca[avOf(r)]=(ca[avOf(r)]||0)+1);
+  const ce={atr:0,hoy:0,prox:0};if(F.est!=='cer')base.forEach(r=>ce[estado(r)]++);const nc=segClosed().length;
+  $('estados').innerHTML=[['','Abiertos',F.est==='cer'?segRows().length:base.length],['atr','Atrasados',ce.atr],['hoy','Hoy',ce.hoy],['prox','Próximos',ce.prox],['cer','Cerrados',nc]].filter(x=>x[0]!=='cer'||x[2]).map(([v,l,n])=>`<button data-e="${v}" aria-pressed="${F.est===v}">${l}: ${n}</button>`).join('');
+  const b2=F.est==='cer'?base:base.filter(r=>!F.est||estado(r)===F.est);const ca={};b2.forEach(r=>ca[avOf(r)]=(ca[avOf(r)]||0)+1);
   const lv=[...new Set(['0','5','30','80',...Object.keys(ca)])].sort((a,b)=>a-b);
   $('avs').innerHTML=[['','Todo avance',b2.length],...lv.map(v=>[v,v+' % '+(AVN[v]||''),ca[v]||0])].map(([v,l,n])=>`<button data-v="${esc(v)}" aria-pressed="${F.av===v}">${esc(l)}: ${n}</button>`).join('');
   actual=b2.filter(r=>!F.av||avOf(r)===F.av).sort((a,b)=>(+avOf(b))-(+avOf(a))||a.inicio.localeCompare(b.inicio)||a.cuenta.localeCompare(b.cuenta));
   $('cnt').textContent=actual.length;
-  $('lbl').textContent=(actual.length===1?'seguimiento':'seguimientos')+(F.est?' · '+{atr:'atrasados',hoy:'para hoy',prox:'próximos'}[F.est]:'')+(f?(h?' hasta el ':' del ')+fmtL(f):'');
+  $('lbl').textContent=(actual.length===1?'seguimiento':'seguimientos')+(F.est?' · '+{atr:'atrasados',hoy:'para hoy',prox:'próximos',cer:'cerrados'}[F.est]:'')+(f?(h?' hasta el ':' del ')+fmtL(f):'');
   $('out').innerHTML=!segRows().length?'<div class="empty">Aún no hay seguimientos. Súbelos con “Actualizar datos”.</div>':actual.length?segTable(actual,false):'<div class="empty">No hay seguimientos con esos filtros.</div>';
   renderCal();
   const na=segRows().filter(r=>estado(r)==='atr').length;$('nAtr').hidden=!na;$('nAtr').textContent=na;
@@ -972,7 +1012,7 @@ $('avs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 document.addEventListener('change',e=>{const s=e.target.closest('.avsel');if(!s)return;const r=segRows().find(x=>x.id===s.dataset.id);if(!r)return;
   if(s.value===r.av)delete S.av[r.id];else S.av[r.id]={v:s.value,base:r.av};save('av');renderAll();toast('Avance actualizado')});
 $('cpIds').addEventListener('click',()=>copy(actual.map(r=>r.id).join('\n'),actual.length+' IDs copiados'));
-$('cpTab').addEventListener('click',()=>copy(['ID\tCuenta\tContacto\tTeléfono\tDescripción\tOrigen\tCreado\tFecha inicio\tDías atraso\tAvance',...actual.map(r=>[r.id,r.cuenta,r.contacto,r.tel,r.desc,r.origen,fmtL(r.creado),fmtL(r.inicio),Math.max(dias(r.inicio),0),avOf(r)+' % '+(AVN[avOf(r)]||'')].join('\t'))].join('\n'),'Tabla copiada'));
+$('cpTab').addEventListener('click',()=>copy(['ID\tCuenta\tContacto\tTeléfono\tDescripción\tOrigen\tCreado\tFecha inicio\tDías atraso\tAvance\tGestión',...actual.map(r=>[r.id,r.cuenta,r.contacto,r.tel,r.desc,r.origen,fmtL(r.creado),fmtL(r.inicio),Math.max(dias(r.inicio),0),avOf(r)+' % '+(AVN[avOf(r)]||''),r.cl?(r.cl==='ganado'?'Venta cerrada':'Cerrado sin venta'):r.mov?'Movido desde '+fmtL(r.ini0):''].join('\t'))].join('\n'),'Tabla copiada'));
 $('mweeks').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;mWeek=b.dataset.w;renderMalla()});
 $('mPng').addEventListener('click',()=>{$('mSt').textContent='Generando imagen…';drawMalla().toBlob(b=>saveBlob(b,mName('png')),'image/png')});
 $('mXls').addEventListener('click',async()=>{$('mSt').textContent='Generando Excel…';try{await saveBlob(await mallaExcel(),mName('xlsx'))}catch(e){$('mSt').textContent='No pude generar el Excel: '+(e&&e.message||e)}});
