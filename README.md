@@ -12,7 +12,18 @@ App web del equipo comercial para ver ventas, ranking, proyección, comisiones d
 | Malla de turnos | Malla de turnos → "Carga la malla de turnos" | Hoja de turnos con Fecha, Ejecutivo y franjas de 15 minutos |
 | Seguimientos | Seguimientos → "Carga tus seguimientos" | Reporte del flujo de trabajo del CRM (.xls) |
 
-Con solo cargar el reporte de ventas se actualizan el equipo, el ranking (primero ventas de Siigo Fiscal y luego ACV), la proyección y las comisiones.
+Solo se cargan estos tres archivos. Todo lo demás (meta de $99,900, los 14 asesores con novedades y Equipo Élite, categorías de producto, tabla de comisiones, semanas del incentivo y días hábiles de lunes a viernes) está fijo dentro del tablero, igual que en el REPORTE DE VENTAS DICIEMBRE 2026.
+
+## Reporte del mes
+
+Mismas hojas del Excel, calculadas con las ventas cargadas: **Top** (ranking por Siigo Fiscal y luego ACV), **Proyección** (por ejecutivo, del día y escenarios 100/90/80 %), **SEG** (por asesor y por día), **Productos** (por producto, modalidad y categoría) y **Parámetros**. Las comisiones y el incentivo semanal están en **Comisiones e incentivos**.
+
+## Plantillas y transferencias
+
+Sección siempre disponible en el menú (no hace falta elegir nombre):
+
+- **Plantillas:** venta cruzada (cliente con distribuidor), distribuidor, creación de cliente en Synergy y propuesta comercial + cotización. Se llenan los datos, se revisa el texto y se copia con un clic.
+- **Transferencias:** skills con sus líneas y motivos, con buscador (ej. "refacturación", "Telmex", "nube") y botón para copiar la línea o el skill.
 
 ## Comisiones Siigo Fiscal (tabla de diciembre)
 

@@ -312,6 +312,17 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
 @media(max-width:700px){.s3,.s4,.s5,.s6{grid-column:span 12}#mkpis{order:-2}.mnowc{order:-1}.mb{grid-template-columns:5.6em minmax(0,1fr)}}
 @media(max-width:600px){table.stk{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stk td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stk td:empty{display:none}.sum .acts{margin-left:0}.brow{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}.simr{grid-template-columns:minmax(0,1fr) 4.5em}.simr input{grid-column:1/-1;grid-row:2}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:4px}}
 #cTeam td:first-child,#cProj td:first-child,#cInc td:first-child{min-width:15em}
+.tpl{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px}
+.tpl .flds{display:grid;gap:10px;align-content:start}.tpl label{display:grid;gap:4px;font-size:12px;color:var(--mute);font-weight:600}
+.tpre{white-space:pre-wrap;font:14px/1.6 Inter,sans-serif;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0;max-height:520px;overflow:auto}
+.tpre mark{background:rgba(255,197,66,.22);color:var(--gold);border-radius:4px;padding:0 3px}
+.sk{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.skc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.skc h4{margin:0;font:700 15px Sora,sans-serif;overflow-wrap:anywhere}.skc .ln{display:flex;flex-wrap:wrap;gap:6px}
+.skc .ln button{min-height:34px;font-size:13px;border-radius:99px;padding:4px 12px}
+.skc ul{margin:0;padding-left:18px;font-size:13px;line-height:1.55;color:#d9d3f3}
+.skc.mine{border-color:var(--pink);background:rgba(255,61,154,.08)}.skc .warn{color:var(--red);font-weight:700;font-size:13px}
+@media(max-width:760px){.tpl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
@@ -323,13 +334,15 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
  <div class="brand">Tablero comercial<small id="who">Siigo Aspel</small></div>
  <nav id="nav">
   <a href="#inicio">Equipo</a>
+  <a href="#reporte">Reporte del mes</a>
+  <a href="#comision">Comisiones e incentivos</a>
+  <a href="#plantillas">Plantillas y transferencias</a>
   <div id="navp" hidden style="display:contents">
   <span class="navh" id="navh"></span>
   <a href="#resumen">Resumen</a>
   <a href="#plan">Plan de cierre</a>
   <a href="#seguimientos">Seguimientos <b id="nAtr" hidden></b></a>
   <a href="#ventas">Ventas</a>
-  <a href="#comision">Comisiones</a>
   <a href="#malla">Malla de turnos</a>
   <a href="#pausa">Pausa activa</a>
   </div>
@@ -416,6 +429,29 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
   <div class="card s4"><h3>ACV por grupo <small>Toca para ver el detalle</small></h3><div class="bars" id="grupo"></div></div>
   <div class="card s4"><h3>Modalidad y periodicidad</h3><div class="bars" id="modal"></div></div>
   <div class="card s12"><h3>Detalle de ventas <small id="vcount"></small></h3><div class="scroll" id="mine"></div></div>
+ </section>
+
+ <!-- REPORTE DEL MES (igual al Excel) -->
+ <section class="page" id="p-reporte" hidden>
+  <div class="card" style="margin-bottom:14px"><div class="ctrl" style="justify-content:space-between">
+   <div class="seg2" role="group" aria-label="Hoja"><button data-rt="top" aria-pressed="true">Top</button><button data-rt="proy" aria-pressed="false">Proyección</button><button data-rt="seg" aria-pressed="false">SEG</button><button data-rt="prod" aria-pressed="false">Productos</button><button data-rt="par" aria-pressed="false">Parámetros</button></div>
+   <span class="sub" id="rInfo"></span></div></div>
+  <div id="rBody"></div>
+ </section>
+
+ <!-- PLANTILLAS Y TRANSFERENCIAS -->
+ <section class="page" id="p-plantillas" hidden>
+  <div class="card" style="margin-bottom:14px"><div class="ctrl" style="justify-content:space-between">
+   <div class="seg2" role="group" aria-label="Ver"><button data-tt="tpl" aria-pressed="true">Plantillas</button><button data-tt="trf" aria-pressed="false">Transferencias (skills)</button></div>
+   <span class="sub">Llena los datos, revisa el texto y cópialo con un clic.</span></div></div>
+  <div id="tTpl" class="card">
+   <div class="pills" id="tList" style="margin-bottom:12px"></div>
+   <div class="tpl"><div class="flds" id="tFlds"></div>
+    <div><pre class="tpre" id="tOut"></pre><div class="acts2" style="margin-top:10px"><button class="pri" id="tCp">Copiar plantilla</button><button id="tCpS" hidden>Copiar solo el asunto</button><button id="tClr">Limpiar datos del cliente</button></div>
+    <p class="sub" style="margin:8px 0 0">Lo resaltado en amarillo es lo que falta por llenar. Tu nombre y teléfono se guardan en este navegador.</p></div></div></div>
+  <div id="tTrf" class="card" hidden>
+   <div class="ctrl" style="margin-bottom:12px"><label class="slc" style="flex:1 1 260px">Buscar por motivo, skill o línea<input type="search" id="kq" placeholder="Ej. refacturación, Telmex, distribuidor, nube…"></label></div>
+   <div class="sk" id="kList"></div></div>
  </section>
 
  <!-- COMISIONES -->
@@ -600,6 +636,7 @@ const fgOf=c=>c==='S'||c==='D'?'#fff':'#000';
 
 function nthMon(y,m,n){const d=new Date(Date.UTC(y,m,1));const off=(8-d.getUTCDay())%7;return isoUTC(new Date(Date.UTC(y,m,1+off+7*(n-1))))}
 function feriados(y){return new Set([`${y}-01-01`,nthMon(y,1,1),nthMon(y,2,3),`${y}-05-01`,`${y}-09-16`,nthMon(y,10,3),`${y}-12-25`])}
+function laborables(ym){const[y,m]=ym.split('-').map(Number),out=[];for(let d=1;d<=31;d++){const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1)break;const w=dt.getUTCDay();if(w&&w<6)out.push(isoUTC(dt))}return out}
 function habiles(ym){const[y,m]=ym.split('-').map(Number),fe=feriados(y),out=[];for(let d=1;d<=31;d++){const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1)break;const w=dt.getUTCDay(),iso=isoUTC(dt);if(w&&w<6&&!fe.has(iso))out.push(iso)}return out}
 
 let S={seg:null,ventas:null,check:null,malla:null,cfg:{},av:{},hist:[],sim:{},act:{}};
@@ -682,11 +719,11 @@ const ventasDe=p=>ventasAll().filter(v=>same(v.ej,p));
 function mesRef(){const v=ventasAll();if(!v.length)return HOY.slice(0,7);return v.map(x=>x.fr).sort().pop().slice(0,7)}
 function metaFile(p){const ck=S.check&&S.check.rows.find(r=>same(r.n,p));return ck&&ck.metaMes?ck.metaMes:0}
 const isMe=p=>CUR&&same(p,CUR);
-function metaDe(p){if(isMe(p)&&+(S.metam||{}).meta>0)return +S.metam.meta;return metaFile(p)||99900}
+function metaDe(p){if(isMe(p)&&+(S.metam||{}).meta>0)return +S.metam.meta;return metaFile(p)||META0}
 function unidDe(p){p=p||CUR;if(isMe(p)&&+(S.metam||{}).unid>0)return +S.metam.unid;return 12}
 const metaSrc=p=>isMe(p)&&+(S.metam||{}).meta>0?'manual':metaFile(p)?'archivo':'por defecto';
 function diasInfo(){
-  const ym=mesRef(),hab=habiles(ym);const tot=+S.cfg.dias||(S.check&&S.check.rows[0]&&S.check.rows[0].dTot)||hab.length;
+  const ym=mesRef(),hab=laborables(ym);const tot=+S.cfg.dias||(S.check&&S.check.rows[0]&&S.check.rows[0].dTot)||hab.length;
   const vmax=ventasAll().map(x=>x.fr).sort().pop()||HOY;
   const ck=S.check&&S.check.corte&&S.check.corte.slice(0,7)===ym?S.check.corte:'';
   const corte=ck>vmax?ck:vmax,ref=corte<HOY?corte:HOY;
@@ -1034,8 +1071,10 @@ function comm(u,otrosAcv){
   const pctO=sa>=COM.piso&&to?to[3]:0,pagoO=otrosAcv*pctO*COM.cambio,fiscal=bM+bS+pM+pS;
   return {...u,bSA,pSA,sa,bM,bS,pM,pS,fiscal,pctO,otrosAcv,pagoO,falta:Math.max(0,COM.piso-sa),tb:tb?tb[1]:0,tp:tp?tp[2]:0};
 }
-function incOf(p){const wk=weeks(),hab=diasInfo().hab,v=ventasDe(p).filter(x=>isFisc(x)&&norm(x.tipo)==='nuevo');
-  const per=wk.map(w=>{const n=v.filter(x=>w.days.includes(dayKey(x.fr,hab))).length;let pay=0;for(const t of COM.inc)if(n>=t[0])pay=t[1];return {k:w.k,n,pay}});
+const INCW={'2026-12':['2026-11-30','2026-12-07','2026-12-14','2026-12-21']};
+function incWeeks(){const ym=diasInfo().ym;if(INCW[ym])return INCW[ym].map(k=>{const d=[];for(let i=0;i<7;i++){const x=dOf(k);x.setDate(x.getDate()+i);d.push(x.getFullYear()+'-'+pad(x.getMonth()+1)+'-'+pad(x.getDate()))}return {k,days:d}});return weeks()}
+function incOf(p){const wk=incWeeks(),v=ventasDe(p).filter(x=>isFisc(x)&&norm(x.tipo)==='nuevo');
+  const per=wk.map(w=>{const n=v.filter(x=>w.days.includes(x.fr)).length;let pay=0;for(const t of COM.inc)if(n>=t[0])pay=t[1];return {k:w.k,n,pay}});
   const tot=per.reduce((a,x)=>a+x.n,0),bono=tot>=COM.bonoU?COM.bono:0,pot=per.reduce((a,x)=>a+x.pay,0)+bono,el=eliteOf(p);
   return {per,tot,bono,pot,aut:norm(el)==='si'?pot:0,el};
 }
@@ -1063,12 +1102,12 @@ function renderComision(){
   const head=`<thead><tr><th>Ejecutivo</th><th class="n">Bás. mens.</th><th class="n">Bás. sem.</th><th class="n">Bás. anual</th><th class="n">Prem. mens.</th><th class="n">Prem. sem.</th><th class="n">Prem. anual</th><th class="n">Comisión fiscal</th><th class="n">Fiscal S/A</th><th class="n">% otros</th><th class="n">ACV otros (MXN)</th><th class="n">Pago otros</th><th class="n">Incentivo</th><th class="n">Total COP</th><th>Piso otros</th></tr></thead>`;
   $('cTeam').innerHTML=`<table class="stk">${head}<tbody>${sorted.map(r=>row(r,r.hoy,r.total)).join('')}</tbody></table>`;
   $('cProj').innerHTML=`<table class="stk">${head}<tbody>${sorted.map(r=>row(r,r.proy,r.totalP)).join('')}</tbody></table>`;
-  const wk=weeks();
-  $('cInc').innerHTML=`<table class="stk"><thead><tr><th>Ejecutivo</th><th>Élite</th>${wk.map(w=>`<th class="n">Sem. ${fmt(w.days[0])}</th>`).join('')}<th class="n">Acumulado</th><th class="n">Bono</th><th class="n">Potencial</th><th class="n">Autorizado</th><th class="n">Faltan para bono</th></tr></thead><tbody>${sorted.map(r=>`<tr ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td>${esc(r.n)}</td><td>${esc(r.inc.el)}</td>${r.inc.per.map(x=>`<td class="n">${x.n}${x.pay?' · '+esc(cop(x.pay)):''}</td>`).join('')}<td class="n">${r.inc.tot}</td><td class="n">${esc(cop(r.inc.bono))}</td><td class="n">${esc(cop(r.inc.pot))}</td><td class="n"><b>${esc(cop(r.inc.aut))}</b></td><td class="n">${Math.max(0,COM.bonoU-r.inc.tot)}</td></tr>`).join('')}</tbody></table>`;
+  const wk=incWeeks();
+  $('cInc').innerHTML=`<table class="stk"><thead><tr><th>Ejecutivo</th><th>Élite</th>${wk.map(w=>`<th class="n">Sem. ${fmt(w.k)}</th>`).join('')}<th class="n">Acumulado</th><th class="n">Bono</th><th class="n">Potencial</th><th class="n">Autorizado</th><th class="n">Faltan para bono</th></tr></thead><tbody>${sorted.map(r=>`<tr ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td>${esc(r.n)}</td><td>${esc(r.inc.el)}</td>${r.inc.per.map(x=>`<td class="n">${x.n}${x.pay?' · '+esc(cop(x.pay)):''}</td>`).join('')}<td class="n">${r.inc.tot}</td><td class="n">${esc(cop(r.inc.bono))}</td><td class="n">${esc(cop(r.inc.pot))}</td><td class="n"><b>${esc(cop(r.inc.aut))}</b></td><td class="n">${Math.max(0,COM.bonoU-r.inc.tot)}</td></tr>`).join('')}</tbody></table>`;
   $('cTab').innerHTML=tabTramos();
 }
 function tabTramos(){return `<table class="stk"><thead><tr><th class="n">S/A desde</th><th class="n">Básico COP/unidad</th><th class="n">Premium COP/unidad</th><th class="n">% otros</th></tr></thead><tbody>${COM.tr.map(t=>`<tr><td class="n">${t[0]}</td><td class="n">${cop(t[1])}</td><td class="n">${cop(t[2])}</td><td class="n">${pct(t[3])}</td></tr>`).join('')}<tr><td>Mensual</td><td class="n">${cop(COM.mb)}</td><td class="n">${cop(COM.mp)}</td><td class="n">—</td></tr></tbody></table><p class="sub" style="margin:8px 0 0">Piso para otros: ${COM.piso} fiscales S/A · cambio fijo ${COM.cambio}.</p>`}
-function teamNames(){const m=new Map();ventasAll().forEach(v=>m.set(norm(v.ej),v.ej));(S.check?S.check.rows:[]).forEach(r=>m.set(norm(r.n),r.n));(S.malla?S.malla.rows:[]).forEach(r=>m.set(norm(r.ej),r.ej));if(!S.check)TEAM0.forEach(([n])=>m.set(norm(n),n));return [...m.values()].sort((a,b)=>a.localeCompare(b))}
+function teamNames(){const m=new Map();ventasAll().forEach(v=>m.set(norm(v.ej),v.ej));(S.check?S.check.rows:[]).forEach(r=>m.set(norm(r.n),r.n));(S.malla?S.malla.rows:[]).forEach(r=>m.set(norm(r.ej),r.ej));TEAM0.forEach(([n])=>m.set(norm(n),n));return [...m.values()].sort((a,b)=>a.localeCompare(b))}
 const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function renderEquipo(){
   const p=persona(),names=teamNames();
@@ -1165,8 +1204,8 @@ async function mallaExcel(){
 }
 
 /* ---------- general ---------- */
-const PAGES={inicio:'Equipo',resumen:'Resumen',plan:'Plan de cierre',seguimientos:'Seguimientos',ventas:'Ventas',comision:'Comisiones',malla:'Malla de turnos',pausa:'Pausa activa'};
-function route(){let v=PAGES[location.hash.slice(1)]?location.hash.slice(1):(CUR?'resumen':'inicio');if(!CUR&&v!=='inicio')v='inicio';
+const PAGES={inicio:'Equipo',resumen:'Resumen',plan:'Plan de cierre',seguimientos:'Seguimientos',ventas:'Ventas',comision:'Comisiones e incentivos',reporte:'Reporte del mes',plantillas:'Plantillas y transferencias',malla:'Malla de turnos',pausa:'Pausa activa'};
+function route(){let v=PAGES[location.hash.slice(1)]?location.hash.slice(1):(CUR?'resumen':'inicio');if(!CUR&&!['inicio','plantillas','reporte','comision'].includes(v))v='inicio';
   $('navp').hidden=!CUR;$('bAl').hidden=!CUR;$('bSwap').hidden=!CUR;$('pchip').hidden=!CUR;$('bUp').hidden=!CUR||v==='inicio';if(v==='inicio')$('up').hidden=true;$('chips').hidden=v==='inicio';Object.keys(PAGES).forEach(x=>$('p-'+x).hidden=x!==v);
   document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));$('ptitle').textContent=PAGES[v];
   $('periodo').closest('label').hidden=v!=='ventas';if(v==='resumen'){drawCombo();drawGauge();drawHist()}}
@@ -1178,7 +1217,7 @@ function chips(){const L={prod:'Producto',grupo:'Grupo',day:'Día',origen:'Orige
   $('chips').innerHTML=on.map(k=>`<button class="chip" data-c="${k}">${L[k]}: ${esc(k==='day'?fmt(F[k]):k==='av'?F[k]+' %':k==='age'?AGES.find(a=>a[0]===F[k])[1]:F[k])} ✕</button>`).join('')+(on.length>1?'<button class="chip clear" data-c="*">Quitar filtros</button>':'')}
 function header(){const parts=[];if(S.seg)parts.push('seguimientos '+fmt(S.seg.at));if(S.ventas)parts.push('ventas al '+fmt(ventasAll().map(x=>x.fr).sort().pop()));if(S.malla)parts.push('malla '+fmt(S.malla.rows[0].f)+'–'+fmt(S.malla.rows.map(x=>x.f).sort().pop()));
   $('hmeta').textContent='Hoy '+fmt(HOY)+(parts.length?' · datos: '+parts.join(' · '):' · sin datos cargados');$('who').textContent=CUR?CUR.split(' ').slice(0,2).join(' '):'Siigo Aspel'}
-function renderAll(){header();chips();renderResumen();renderPlan();renderSeg();renderVentas();renderEquipo();renderMalla();renderComision();upInfo();
+function renderAll(){header();chips();renderResumen();renderPlan();renderSeg();renderVentas();renderEquipo();renderMalla();renderComision();renderReporte();upInfo();renderTpl();renderSkills();
   $('dsets').innerHTML=[['seg','Tus seguimientos',S.seg&&S.seg.rows.length+' registros'],['ventas','Ventas del equipo',S.ventas&&S.ventas.rows.length+' líneas'],['check','Metas por asesor',S.check&&S.check.rows.length+' asesores'],['malla','Malla de turnos',S.malla&&S.malla.rows.length+' filas']].map(([k,l,n])=>`<div class="dset ${S[k]?'ok':''}"><b>${l}</b>${S[k]?esc(n)+' · '+esc(fmt(S[k].at)):'<span class="sub">Sin cargar</span>'}</div>`).join('');
   try{localStorage.setItem('tab_ui',JSON.stringify({fecha:$('fecha').value,hasta:$('hasta').checked,vw:VW}))}catch(e){}
 }
@@ -1190,6 +1229,144 @@ $('bUp').addEventListener('click',()=>{$('up').hidden=!$('up').hidden});
 $('drop').addEventListener('click',()=>$('file').click());
 $('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 $('file').addEventListener('change',e=>{if(e.target.files.length)handleFiles([...e.target.files]);e.target.value=''});
+/* ---------- reporte del mes (mismas hojas y reglas del Excel) ---------- */
+const CAT={BANCO:'ALTO TICKET',COI:'ALTO TICKET',NOI:'ALTO TICKET',PROD:'ALTO TICKET',SAE:'ALTO TICKET',SERVIDOR:'ALTO TICKET',ADM:'OTROS',CAJA:'OTROS',FACTURE:'OTROS',NOI_ASISTENTE:'OTROS',NUBE:'OTROS',USUARIOS:'OTROS',CURSOS:'ADICIONALES',ESPACIO:'ADICIONALES',LECTOR_DE_HUELLA:'ADICIONALES',POLIZAS:'ADICIONALES',SIIGO_FISCAL:'SIIGO FISCAL',TIMBRES:'TIMBRES'};
+const CATS=['ALTO TICKET','SIIGO FISCAL','ADICIONALES','OTROS','TIMBRES'];
+const catOf=x=>norm(x.mod)==='actualizacion_licencia_a_licencia'?'ALTO TICKET':(CAT[String(x.prod||'').toUpperCase().trim()]||'');
+const META0=99900;
+let RT='top';
+const tbl=(h,rows,foot)=>`<div class="scroll"><table class="stk"><thead><tr>${h.map(x=>`<th${x[1]?' class="n"':''}>${esc(x[0])}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${foot||''}</tbody></table></div>`;
+const td=(v,n,b)=>`<td${n?' class="n"':''}>${b?'<b>':''}${esc(v)}${b?'</b>':''}</td>`;
+function teamR(){return teamNames().map(n=>{const c=calc(n),cm=comDe(n),t0=TEAM0.find(t=>same(t[0],n)),ck=S.check&&S.check.rows.find(r=>same(r.n,n));return {n,c,cm,nov:ck&&ck.nov?ck.nov:(t0?t0[1]:'')}})}
+function renderReporte(){
+  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rt===RT)));
+  const di=diasInfo(),me=persona();
+  $('rInfo').textContent=S.ventas?`Corte ${fmtL(di.ref)} · ${di.tr} de ${di.tot} días hábiles · ${ventasAll().length} ventas`:'Sube el reporte de ventas en Equipo';
+  if(!S.ventas&&RT!=='par'){$('rBody').innerHTML='<div class="card"><div class="empty">Sube el reporte de ventas en Equipo para ver este reporte.</div></div>';return}
+  const R=S.ventas?teamR():[],hl=n=>same(n,me)?' style="background:rgba(255,61,154,.14)"':'',q=v=>v>=1?'Q1':v>=.8?'Q2':v>=.6?'Q3':'Q4';
+  let h='';
+  if(RT==='top'){
+    const T=R.slice().sort((a,b)=>b.c.fisc-a.c.fisc||b.c.acv-a.c.acv);
+    const rows=T.map((r,i)=>{const c=r.c,mc=c.meta/di.tot*di.tr;return `<tr${hl(r.n)}>${td(i+1,1)}${td(r.n)}${td(money(c.meta),1)}${td(money(c.acv),1)}${td(pct(c.p),1)}${td(c.fisc,1)}${td(r.cm.hoy.sa,1)}${td(money(mc),1)}${td(money(Math.max(0,mc-c.acv)),1)}${td(money(Math.max(0,c.meta-c.acv)/Math.max(di.rest,1)),1)}${td(pct(c.pp),1)}${td(q(c.pp))}${td(cop(r.cm.total),1)}${td(r.nov)}</tr>`});
+    const sum=k=>T.reduce((a,r)=>a+k(r),0),tm=sum(r=>r.c.meta),ta=sum(r=>r.c.acv);
+    const foot=`<tr style="background:rgba(255,255,255,.06)"><td></td>${td('TOTAL EQUIPO',0,1)}${td(money(tm),1,1)}${td(money(ta),1,1)}${td(pct(tm?ta/tm:0),1,1)}${td(sum(r=>r.c.fisc),1,1)}${td(sum(r=>r.cm.hoy.sa),1,1)}${td(money(tm/di.tot*di.tr),1,1)}${td(money(sum(r=>Math.max(0,r.c.meta/di.tot*di.tr-r.c.acv))),1,1)}${td(money(sum(r=>Math.max(0,r.c.meta-r.c.acv)/Math.max(di.rest,1))),1,1)}${td(pct(tm?sum(r=>r.c.proy)/tm:0),1,1)}<td></td>${td(cop(sum(r=>r.cm.total)),1,1)}<td></td></tr>`;
+    h+=`<div class="card" style="margin-bottom:14px"><h3>${esc((MES[+di.ym.slice(5)-1]||'').toUpperCase())} · Top del equipo <small>Ranking: primero ventas de Siigo Fiscal y, si empatan, ACV del mes · Cuartil por proyección</small></h3>${tbl([['#',1],['Nombre'],['Meta',1],['Ejecutado mes',1],['Cumplimiento',1],['Ventas fiscal',1],['Fiscal S/A',1],['Meta a corte',1],['Falta a corte',1],['Meta diaria al cierre',1],['Proyección',1],['Cuartil'],['Comisión hoy COP',1],['Novedad']],rows,foot)}</div>`;
+    const rows2=T.map(r=>{const v=ventasDe(r.n),sf=v.filter(isFisc).reduce((a,x)=>a+x.acv,0),tot=r.c.acv;return `<tr${hl(r.n)}>${td(r.n)}${td(r.cm.hoy.bm+r.cm.hoy.pm,1)}${td(r.cm.hoy.sa,1)}${td(money(sf),1)}${td(money(tot-sf),1)}${td(money(tot),1)}${td(pct(tot?sf/tot:0),1)}${td(r.cm.hoy.falta,1)}</tr>`});
+    h+=`<div class="card"><h3>Siigo Fiscal vs. otros productos</h3>${tbl([['Nombre'],['Fiscal mensual',1],['Fiscal S/A',1],['ACV Siigo Fiscal',1],['ACV otros',1],['ACV total',1],['% Siigo Fiscal',1],['Faltan para activar otros',1]],rows2)}</div>`;
+  }
+  if(RT==='proy'){
+    const rows=R.map(r=>{const c=r.c,mc=c.meta/di.tot*di.tr,dia=ventasDe(r.n).filter(x=>x.fr===di.ref).reduce((a,x)=>a+x.acv,0);return `<tr${hl(r.n)}>${td(r.n)}${td(money(c.meta),1)}${td(money(c.acv),1)}${td(money(mc),1)}${td(pct(mc?c.acv/mc:0),1)}${td(money(Math.max(0,c.meta-c.acv)/Math.max(di.rest,1)),1)}${td(money(Math.max(0,mc-c.acv)),1)}${td(money(dia),1)}${td(r.cm.hoy.sa,1)}${td(r.cm.proy.sa,1)}${td(cop(r.cm.total),1)}${td(cop(r.cm.totalP),1,1)}</tr>`});
+    const tm=R.reduce((a,r)=>a+r.c.meta,0),ta=R.reduce((a,r)=>a+r.c.acv,0),mct=tm/di.tot*di.tr,dt=ventasAll().filter(x=>x.fr===di.ref).reduce((a,x)=>a+x.acv,0);
+    const foot=`<tr style="background:rgba(255,255,255,.06)">${td('EQUIPO',0,1)}${td(money(tm),1,1)}${td(money(ta),1,1)}${td(money(mct),1,1)}${td(pct(mct?ta/mct:0),1,1)}${td(money(Math.max(0,tm-ta)/Math.max(di.rest,1)),1,1)}${td(money(Math.max(0,mct-ta)),1,1)}${td(money(dt),1,1)}${td(R.reduce((a,r)=>a+r.cm.hoy.sa,0),1,1)}${td(R.reduce((a,r)=>a+r.cm.proy.sa,0),1,1)}${td(cop(R.reduce((a,r)=>a+r.cm.total,0)),1,1)}${td(cop(R.reduce((a,r)=>a+r.cm.totalP,0)),1,1)}</tr>`;
+    const md=tm/di.tot;
+    h+=`<div class="kpis" style="margin-bottom:14px">${kpi('Meta día equipo',money(md),'meta del equipo ÷ '+di.tot+' días','var(--blue)')}${kpi('Llevamos hoy',money(dt),fmtL(di.ref),'var(--pink)')}${kpi('Nos falta hoy',money(Math.max(0,md-dt)),'para la meta del día','var(--orange)')}${kpi('Progreso del día',pct(md?dt/md:0),'venta del día ÷ meta día','var(--green)')}</div>
+    <div class="card" style="margin-bottom:14px"><h3>Proyección por ejecutivo <small>Fiscal S/A y comisión proyectados al ritmo actual</small></h3>${tbl([['Ejecutivo'],['Meta',1],['Lleva',1],['Meta a corte',1],['Cumplimiento a corte',1],['Nueva meta día',1],['Nos falta a hoy',1],['Venta del día',1],['Fiscal S/A hoy',1],['Fiscal S/A al cierre',1],['Comisión hoy COP',1],['Comisión proyectada COP',1]],rows,foot)}</div>
+    <div class="card"><h3>Escenarios de meta del equipo</h3>${tbl([['Escenario'],['Meta equipo',1],['Lleva',1],['Meta a corte',1],['Cumplimiento a corte',1],['Nueva meta día',1]],[1,.9,.8].map(k=>{const m=tm*k,mc=m/di.tot*di.tr;return `<tr>${td(pct(k),0,1)}${td(money(m),1)}${td(money(ta),1)}${td(money(mc),1)}${td(pct(mc?ta/mc:0),1)}${td(money(Math.max(0,m-ta)/Math.max(di.rest,1)),1)}</tr>`}))}</div>`;
+  }
+  if(RT==='seg'){
+    const ta=R.reduce((a,r)=>a+r.c.acv,0),tv=R.reduce((a,r)=>a+r.c.v.length,0);
+    const rows=R.map(r=>`<tr${hl(r.n)}>${td(r.n)}${td(money(r.c.acv),1)}${td(r.c.v.length,1)}${td(money(r.c.tk),1)}${td(pct(ta?r.c.acv/ta:0),1)}</tr>`);
+    const foot=`<tr style="background:rgba(255,255,255,.06)">${td('Total general',0,1)}${td(money(ta),1,1)}${td(tv,1,1)}${td(money(tv?ta/tv:0),1,1)}${td('100 %',1,1)}</tr>`;
+    const days=laborables(di.ym).concat();const all=[...new Set(ventasAll().map(x=>x.fr))];all.forEach(d=>{if(!days.includes(d)&&d.slice(0,7)===di.ym)days.push(d)});days.sort();
+    const rows2=days.map(d=>{const v=ventasAll().filter(x=>x.fr===d);return `<tr>${td(fmtL(d))}${td(money(v.reduce((a,x)=>a+x.acv,0)),1)}${td(v.length,1)}</tr>`});
+    h+=`<div class="grid"><div class="card s7"><h3>Ventas por asesor</h3>${tbl([['Asesor'],['ACV anual',1],['Ventas',1],['Ticket promedio',1],['% del equipo',1]],rows,foot)}</div><div class="card s5"><h3>Ventas por día <small>Fecha de reporte</small></h3>${tbl([['Fecha'],['ACV del día',1],['Ventas',1]],rows2)}</div></div>`;
+  }
+  if(RT==='prod'){
+    const V=ventasAll(),ta=V.reduce((a,x)=>a+x.acv,0),agg=(f,k)=>{const v=V.filter(x=>f(x)===k);return [v.length,v.reduce((a,x)=>a+x.acv,0)]};
+    const rows=Object.keys(CAT).map(p=>{const [n,a]=agg(x=>String(x.prod||'').toUpperCase().trim(),p);return `<tr>${td(p)}${td(CAT[p])}${td(n,1)}${td(money(a),1)}${td(pct(ta?a/ta:0),1)}</tr>`});
+    const mods=[...new Set(['Modulos_Nuevos','Adicionales','Actualizacion_licencia_a_licencia','Actualizacion_de_licencia_a_suscripción'].concat(V.map(x=>x.mod).filter(Boolean)))];
+    const rows2=mods.map(m=>{const [n,a]=agg(x=>x.mod,m);return `<tr>${td(m)}${td(n,1)}${td(money(a),1)}</tr>`});
+    const rows3=CATS.map(c=>{const [n,a]=agg(catOf,c);return `<tr>${td(c)}${td(n,1)}${td(money(a),1)}</tr>`});
+    h+=`<div class="grid"><div class="card s7"><h3>Ventas por producto</h3>${tbl([['Producto'],['Categoría'],['Ventas',1],['ACV anual',1],['% del ACV',1]],rows,`<tr style="background:rgba(255,255,255,.06)">${td('Total general',0,1)}<td></td>${td(V.length,1,1)}${td(money(ta),1,1)}${td('100 %',1,1)}</tr>`)}</div><div class="card s5"><h3>Por modalidad</h3>${tbl([['Modalidad'],['Ventas',1],['ACV anual',1]],rows2)}<h3 style="margin-top:18px">Por categoría ticket</h3>${tbl([['Categoría'],['Ventas',1],['ACV anual',1]],rows3)}</div></div>`;
+  }
+  if(RT==='par'){
+    h+=`<div class="grid"><div class="card s6"><h3>Parámetros del mes <small>Fijos en el tablero, igual que la hoja Listas</small></h3><dl class="kv"><dt>Meta mensual por asesor</dt><dd>${money(META0)}</dd><dt>Días hábiles del mes</dt><dd>${di.tot}</dd><dt>Días hábiles al corte</dt><dd>${di.tr}</dd><dt>Días hábiles restantes</dt><dd>${di.rest}</dd><dt>Fecha de corte</dt><dd>${fmtL(di.ref)} (última venta cargada)</dd></dl>
+    <h3 style="margin-top:18px">Asesores</h3>${tbl([['Asesor'],['Meta',1],['Novedad'],['Equipo Élite']],TEAM0.map(([n,nv])=>`<tr>${td(n)}${td(money(META0),1)}${td(nv)}${td(eliteOf(n))}</tr>`))}</div>
+    <div class="card s6"><h3>Categorías de producto</h3>${tbl([['Producto'],['Categoría']],Object.keys(CAT).map(p=>`<tr>${td(p)}${td(CAT[p])}</tr>`))}<p class="sub">La modalidad "Actualizacion_licencia_a_licencia" siempre cuenta como ALTO TICKET.</p><h3 style="margin-top:18px">Tabla de comisiones</h3>${tabTramos()}</div></div>`;
+  }
+  $('rBody').innerHTML=h;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rt]');if(b){RT=b.dataset.rt;renderReporte()}});
+/* ---------- plantillas y transferencias ---------- */
+const TPL=[
+ {id:'vc',t:'Venta cruzada (cliente con distribuidor)',f:['fecha','cliente','rfc','asesor'],
+  b:`Fecha: {fecha}
+Buen día
+Nombre: {cliente}
+RFC: {rfc}
+
+Este mensaje es con el fin de confirmar lo hablado mediante llamada y/o vía chat el día de hoy, en el cual usted nos indica que tiene distribuidor; sin embargo, desea que le apoyemos en esta ocasión directamente con ASPEL y autoriza a {asesor} a realizar el acompañamiento en la venta y posventa pertinente de los sistemas Aspel. Por lo tanto, procedemos a realizar el debido proceso para pago, configuraciones y procesos adicionales de sus servicios.
+
+A la espera de su respuesta, agradecemos la confianza que ha puesto en nosotros.
+Cordialmente.`},
+ {id:'dis',t:'Distribuidor',f:['cliente','rfc','asesor'],
+  b:`Buen día, Sr(a). {cliente}
+RFC: {rfc}
+
+Este mensaje es con el fin de confirmar lo hablado mediante llamada y/o vía chat el día de hoy, en el cual usted nos indica que tiene distribuidor; sin embargo, desea que le apoyemos en esta ocasión directamente con ASPEL y autoriza a {asesor} a realizar el acompañamiento en la venta y posventa pertinente de los sistemas Aspel. Por lo tanto, procedemos a realizar el debido proceso para pago, configuraciones y procesos adicionales de sus servicios.
+
+A la espera de su respuesta, agradecemos la confianza que ha puesto en nosotros.
+Cordialmente.`},
+ {id:'syn',t:'Creación de cliente en Synergy',f:['razon','rfc','estado','direccion','correo','telcli','tipo','contacto'],
+  b:`1. Razón social: {razon}
+2. RFC: {rfc}
+3. Estado: {estado}
+4. Dirección: {direccion}
+5. Correo: {correo}
+6. Teléfono de contacto (10 dígitos): {telcli}
+7. Tipo de contribuyente: {tipo}
+8. Nombre de contacto: {contacto}`},
+ {id:'prop',t:'Propuesta comercial + cotización',f:['cliente','sistema','area','b1','b2','b3','b4','plan','link','video','asesor','tel'],asunto:'{cliente}, te comparto la propuesta de {sistema} que hablamos por teléfono',
+  b:`Hola, {cliente}. ¡Espero que estés muy bien! Soy {asesor}, de Siigo. Te comparto la propuesta como lo hablamos por teléfono.
+
+🚀 ¡Da el siguiente paso con {sistema} y optimiza {area}!
+Con {sistema} puedes {b1}, {b2}, {b3} y {b4}, ayudándote a trabajar con mayor organización y eficiencia.
+
+Beneficios especiales para tu compra:
+• {plan}
+• Beneficio adicional según la oferta autorizada
+• Capacitación inicial, soporte y recursos de ayuda sin costo, conforme a las condiciones de la promoción
+
+Consulta tu cotización y avanza con tu compra aquí: 🔗 {link}
+🎥 Conoce {sistema} en acción: {video}
+
+{cliente}, me gustaría acompañarte en este proceso para que aproveches las herramientas y beneficios disponibles. ¿Te parece si revisamos cualquier duda y avanzamos con la activación de tu solución? Si tienes alguna dificultad al realizar el pago, escríbeme por WhatsApp al {tel} y te ayudaré a revisar cómo continuar.
+
+Saludos,
+{asesor}`}];
+const FL={fecha:'Fecha',cliente:'Nombre del cliente',rfc:'RFC',asesor:'Tu nombre (asesor)',razon:'Razón social',estado:'Estado',direccion:'Dirección',correo:'Correo',telcli:'Teléfono del cliente (10 dígitos)',tipo:'Tipo de contribuyente',contacto:'Nombre de contacto',sistema:'Sistema a ofertar',area:'Área del negocio que mejora',b1:'Beneficio 1',b2:'Beneficio 2',b3:'Beneficio 3',b4:'Beneficio 4',plan:'Plan y precio (ej. Plan anual por $5,099 MXN IVA incluido)',link:'Link de cotización',video:'Link del video',tel:'Tu WhatsApp'};
+const KEEP=['asesor','tel'];
+const SKILLS=[
+ {s:'Mex_Ventas_VentaCruzada',l:['5553252323 opc 2,2','5580009480 opc 2'],a:['Nuestro skill y líneas (venta cruzada)'],mine:1},
+ {s:'Mex_Customer_General',l:['5580009480 opc 1','5553252323 opc 2,1'],a:['Usuario final sin distribuidor','Distribuidor no certificado','Dudas de clientes Aspel','Configuraciones','Dudas operativas o de procesos del sistema']},
+ {s:'Mex_Customer_SopPrefOtrTip',l:['5553252355'],a:['Clientes con una póliza de servicio']},
+ {s:'Mex_Comercial_Distribuidores',l:['5553252323 opc 2,3','5580009480 opc 3'],a:['Distribuidores Aspel exclusivamente','Apoyo administrativo','Comisiones','Convenios']},
+ {s:'Mex_Operaciones_Aclaraciones',l:['5588902202'],a:['Apoyo administrativo a usuarios con y sin distribuidor','Atención de sugerencias y comentarios','Personalización de series (distribuidores)','Cambios de datos fiscales','Recuperación de cuenta Aspel','Liberaciones de saldo','Devoluciones de saldo','Re-facturación','Revisión de cargo','Asesoría sobre el uso de cuenta aspel.com'],w:'Solo se comunica el asesor para dudas. NO transferir clientes.'},
+ {s:'Mex_especialistas_Aclaraciones',l:[],a:['Apoyo a los asesores con dudas de pagos de clientes','Quejas','Restablecimientos de servicio']},
+ {s:'Mex_Customer_Especialistas',l:[],a:['Dudas de los asesores']},
+ {s:'TELMEX',l:['522464652404'],a:['Marcación rápida para clientes que solo tengan servicios activos con Telmex','Validar pagos, cancelación o compra de sistemas Aspel a cargo de recibo telefónico','Agregar servicios adicionales al plan actual (usuarios adicionales o sistema nuevo)','Actualización de versión de series en suscripción (ej. SAE 8.0 a 9.0)']},
+ {s:'Mex_Expertos',l:[],a:['Apoyo a los distribuidores','Atención directa a distribuidores certificados']},
+ {s:'Mex_Customer_NubeAspel',l:[],a:['Atención a dudas e implementación de Nube']},
+ {s:'Mex_Customer_renovaciones',l:[],a:['Renovación de pagos de sistemas']},
+ {s:'Línea Soporte MX (WhatsApp)',l:['55 1840 1065'],a:['Mex_Customer_Wapp_Contabilidad','Mex_Customer_Wapp_Nómina','Mex_Customer_Wapp_Facturacion','Mex_Customer_Wapp_General','Mex_Customer_Wapp_Nube']}];
+let TID='vc',TV={};try{TV=JSON.parse(localStorage.getItem('tab_tplv')||'{}')}catch(e){}
+function tplText(t,mark){const fill=str=>str.replace(/\{(\w+)\}/g,(m,k)=>{const v=(TV[k]||'').trim()||(k==='asesor'&&CUR?CUR:'')||(k==='fecha'?fmtL(HOY):'');return v?(mark?esc(v):v):(mark?`<mark>[${esc(FL[k]||k)}]</mark>`:`[${FL[k]||k}]`)});
+  const body=mark?fill(esc(t.b).replace(/\{(\w+)\}/g,'{$1}')):fill(t.b);return t.asunto?(mark?'<b>Asunto:</b> ':'Asunto: ')+fill(mark?esc(t.asunto):t.asunto)+'\n\n'+body:body}
+function renderTpl(){const t=TPL.find(x=>x.id===TID);
+  $('tList').innerHTML=TPL.map(x=>`<button data-tid="${x.id}" aria-pressed="${x.id===TID}">${esc(x.t)}</button>`).join('');
+  $('tFlds').innerHTML=t.f.map(k=>`<label>${esc(FL[k]||k)}<input data-tk="${k}" value="${esc(TV[k]||(k==='asesor'&&CUR?CUR:'')||(k==='fecha'?fmtL(HOY):''))}"></label>`).join('');
+  $('tOut').innerHTML=tplText(t,true);$('tCpS').hidden=!t.asunto}
+function renderSkills(){const q=norm($('kq').value||'');
+  const L=SKILLS.filter(k=>!q||norm(k.s+' '+k.l.join(' ')+' '+k.a.join(' ')+' '+(k.w||'')).includes(q));
+  $('kList').innerHTML=L.map(k=>`<div class="skc${k.mine?' mine':''}"><h4>${esc(k.s)}${k.mine?' <span class="tag">Nuestro skill</span>':''}</h4>${k.l.length?`<div class="ln">${k.l.map(x=>`<button data-cp="${esc(x)}" title="Copiar línea">📞 ${esc(x)}</button>`).join('')}</div>`:'<span class="sub">Transferencia interna por skill</span>'}<ul>${k.a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${k.w?`<div class="warn">${esc(k.w)}</div>`:''}<div class="ln"><button data-cp="${esc(k.s)}">Copiar skill</button></div></div>`).join('')||'<div class="empty">Ningún skill coincide.</div>'}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tt]');if(b){document.querySelectorAll('[data-tt]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('tTpl').hidden=b.dataset.tt!=='tpl';$('tTrf').hidden=b.dataset.tt!=='trf';return}
+  const t=e.target.closest('[data-tid]');if(t){TID=t.dataset.tid;renderTpl();return}
+  const c=e.target.closest('#kList [data-cp]');if(c){copy(c.dataset.cp,'Copiado: '+c.dataset.cp)}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.tk;if(!k)return;TV[k]=e.target.value;try{localStorage.setItem('tab_tplv',JSON.stringify(TV))}catch(er){}$('tOut').innerHTML=tplText(TPL.find(x=>x.id===TID),true)});
+$('kq').addEventListener('input',renderSkills);
+$('tCp').addEventListener('click',()=>copy(tplText(TPL.find(x=>x.id===TID),false),'Plantilla copiada'));
+$('tCpS').addEventListener('click',()=>{const t=TPL.find(x=>x.id===TID);copy(tplText({b:t.asunto},false),'Asunto copiado')});
+$('tClr').addEventListener('click',()=>{for(const k in TV)if(!KEEP.includes(k))delete TV[k];try{localStorage.setItem('tab_tplv',JSON.stringify(TV))}catch(er){}renderTpl()});
 function upInfo(){if($('sInfo'))$('sInfo').textContent=S.seg?`Cargado: ${S.seg.file||'reporte'} · ${S.seg.rows.length} registros · ${fmt(S.seg.at)}`:'Reporte del flujo de trabajo del CRM (.xls) · reemplaza al anterior';
   if($('mInfo'))$('mInfo').textContent=S.malla?`Cargada: ${S.malla.file||'malla'} · ${S.malla.rows.length} filas · ${fmt(S.malla.at)}`:'Hoja de turnos del equipo · reemplaza a la anterior'}
 document.querySelectorAll('.updrop').forEach(dz=>{const inp=$(dz.dataset.in);
