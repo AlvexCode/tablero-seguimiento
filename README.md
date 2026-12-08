@@ -1,85 +1,27 @@
-# Tablero de seguimiento comercial
+# Tablero de seguimiento · Siigo Aspel
 
-Tablero interactivo estilo Power BI para el seguimiento diario de una ejecutiva comercial: cumplimiento de la meta, plan de cierre, seguimientos del CRM, ventas, equipo y malla de turnos. Es una sola página (`index.html`) sin servidor: los archivos se leen dentro del navegador y nada se envía a internet.
+App web del equipo comercial para ver ventas, ranking, proyección, comisiones de Siigo Fiscal, seguimientos del CRM y malla de turnos.
 
+**Página:** https://alvexcode.github.io/tablero-seguimiento/
 
-## Cómo se usa
+## Cómo se actualiza
 
-1. **Inicio · Equipo.** Se sube el **archivo general** (ventas del mes con las hojas de ventas, metas y malla). Se ve el panorama del equipo: ACV y proyección del equipo, cuántos van en camino a la meta, cumplimiento de cada asesor y la tabla con cuartiles.
-2. **Elige tu nombre.** Cada asesor toca su tarjeta y entra a **su** tablero.
-3. **Sube tus seguimientos.** Dentro de tu tablero cargas el reporte de seguimientos del CRM. Solo se guarda para ti, y si el reporte es de otra persona (columna *Recurso*), no se carga.
+| Qué cargar | Dónde | Archivo |
+|---|---|---|
+| Reporte de ventas | Equipo → "Reporte de ventas del equipo" | El archivo de ventas del mes (.csv, .ods o .xlsx) tal como lo comparten, o el REPORTE DE VENTAS del mes |
+| Malla de turnos | Malla de turnos → "Carga la malla de turnos" | Hoja de turnos con Fecha, Ejecutivo y franjas de 15 minutos |
+| Seguimientos | Seguimientos → "Carga tus seguimientos" | Reporte del flujo de trabajo del CRM (.xls) |
 
-Para volver al equipo o entrar como otra persona: **Cambiar de persona** (en el menú) o toca tu nombre arriba.
+Con solo cargar el reporte de ventas se actualizan el equipo, el ranking (primero ventas de Siigo Fiscal y luego ACV), la proyección y las comisiones.
 
-## Páginas de cada asesor
+## Comisiones Siigo Fiscal (tabla de diciembre)
 
-| Página | Qué muestra |
-|---|---|
-| **Resumen** | Conclusiones automáticas, tarjetas con cambio frente a la carga anterior, ventas diarias + acumulado contra la meta, medidor de cumplimiento, embudo por avance, origen y antigüedad del atraso. |
-| **Plan de cierre** | Simulador: porcentaje de cierre por nivel de avance y ticket promedio → cierre estimado del mes, ventas que faltan y cobertura del pipeline. Orden de llamadas sugerido. |
-| **Seguimientos** | Calendario y agenda, vista **por día** (tira de días) o **por avance** (tarjetas 0/5/30/80 % con atrasados y de hoy, y lista agrupada por avance), filtro de avance que se combina con fecha y estado, buscador, mover/cerrar, cambio de avance y copia de IDs o de la tabla para Excel. |
-| **Ventas** | ACV por producto, grupo y modalidad, filtro por semana y detalle de ventas. |
-| **Malla de turnos** | Vista diaria: selector de día, línea de tiempo con el bloque actual resaltado y su avance, “Ahora y lo que sigue”, tiempo por actividad y la semana completa en cuadrícula (toca un día para verlo). Descarga en PNG y Excel con el formato oficial de la hoja de turnos. |
-| **Pausa activa** | Respiración guiada de un minuto. |
+- Básico = SF Pyme y Empresarial · Premium = SF Corporativo y Despachos · solo tipo "Nuevo".
+- Mensuales: tarifa fija desde la primera venta ($20,000 Básico · $40,000 Premium COP); no suben el tramo.
+- Semestral + anual: se acumulan por categoría para elegir el tramo; la tarifa aplica a todas esas unidades.
+- Otros productos: se pagan desde 5 fiscales semestrales/anuales. Pago = ACV de otros × % del tramo (3 %, 4 %, 5 %, 6 %) × 210.
+- Incentivo semanal Élite: 4 = $137,000 · 5–7 = $320,000 · 8 o más = $630,000 · bono de $500,000 con 12 o más en el mes.
 
-Al tocar una barra o un día del gráfico se filtran las demás visualizaciones; el filtro activo aparece arriba y se quita con ✕.
+## Privacidad
 
-> Elegir el nombre **no es un inicio de sesión con contraseña**: sirve para separar la información de cada persona en su propio navegador. Como los datos se guardan en el navegador de cada quien, nadie ve los seguimientos de otro desde su equipo.
-
-## Funciones inteligentes
-
-- **Buscador (Ctrl + K):** encuentra clientes por nombre, ID o teléfono, ventas por RFC o producto, personas del equipo y páginas. Entiende atajos como “atrasados”, “hoy”, “80”, “meta”, “fiscal”, “malla” o “equipo”.
-- **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren un panel lateral con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
-- **Mover o cerrar seguimientos:** en la ficha de cada cliente (o con el botón *Mover / cerrar* de la tabla) puedes moverlo a mañana, a dos días, a una semana o a la fecha que elijas (sin fines de semana ni festivos), o cerrarlo como *Cerré la venta* o *Cerrado sin venta*, con una nota opcional. Atrasados, calendario, agenda y prioridades se recalculan al instante; los cerrados se ven en la pestaña *Cerrados* y se pueden reabrir. Cuando subes un reporte nuevo del CRM, si el CRM ya cambió la fecha de ese seguimiento o ya no aparece, manda lo del CRM.
-- **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, rosa: hoy, azul: programado) y la agenda muestra los atrasados y los próximos días.
-
-## Alertas de la malla
-
-En **Malla de turnos → Alertas de tu malla** toca **Activar alertas**. Te avisa cuando cambia tu bloque (“Ahora: Almuerzo”) y, si quieres, unos minutos antes (“En 5 min: Outbound”). Puedes elegir la anticipación, activar o quitar el sonido y probar con **Probar alerta**.
-
-- **En GitHub Pages / Chrome:** el navegador pide permiso para notificaciones (elige *Permitir*). Las notificaciones salen aunque estés en otra pestaña u otro programa, **mientras la pestaña del tablero siga abierta** (puede estar minimizada). Si el equipo está en reposo o el navegador está cerrado, no hay avisos.
-- **Dentro de la página:** además sale un aviso flotante con sonido y el título de la pestaña parpadea.
-- **App de escritorio de Claude:** si abres el tablero desde la app de escritorio de Claude puedes instalarlo como app; ahí las notificaciones son las del sistema.
-
-Las alertas se programan solas con la malla del día de la persona elegida; cada aviso sale una sola vez, aunque recargues la página.
-
-## Archivos que reconoce
-
-Se cargan con **Actualizar datos** (puedes arrastrar varios a la vez). Cada archivo se identifica por sus columnas:
-
-- **Seguimientos del CRM**: exportación `.xls` del flujo de trabajo (columnas `Fecha`, `Fecha inicio`, `ID`, `Cuenta`, `Libre: Texto 7` = avance, `Libre: Texto 2` = origen…).
-- **Ventas**: hoja con `Ejecutivo`, `Fecha de Reporte`, `Producto`, `ACV / ANUAL`, `Grupo`, `Tipo`…
-- **Metas**: hoja con `Asesor`, `Meta`, `Al corte`, `Días hábiles real/total`.
-- **Malla de turnos**: `Mes`, `Dia semana`, `Fecha`, `Ejecutivo` y columnas de 15 minutos (`10:00`, `10:15`…). Códigos: O, A, I, E, S, D.
-
-Formatos: `.xls`, `.xlsx`, `.ods`, `.csv`.
-
-## Publicarlo con GitHub Pages
-
-1. Crea un repositorio y sube esta carpeta (`index.html`, `README.md`, `.gitignore`).
-2. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, rama `main`, carpeta `/ (root)`.
-3. En un par de minutos queda en `https://<tu-usuario>.github.io/<nombre-del-repo>/`.
-
-También funciona abriendo `index.html` directamente en el navegador.
-
-## Dónde se guardan los datos
-
-- **Fuera de Claude** (GitHub Pages o archivo local): en el `localStorage` de tu navegador, separado por persona. Solo quedan en ese navegador y ese equipo; si borras los datos del navegador, vuelves a subir los reportes.
-- **Dentro de Claude** (artefacto): en la base de datos privada del artefacto, visible solo para la dueña.
-
-> ⚠️ Los reportes tienen nombres, teléfonos y RFC de clientes. No los subas al repositorio: el `.gitignore` ya excluye `.xls`, `.xlsx`, `.ods` y `.csv`. Si el repositorio es público, cualquiera puede ver lo que subas.
-
-## Meta manual
-
-Cada persona puede escribir su propia meta en **Editar meta** (en la tarjeta *Cumplimiento del mes*, en el detalle de la meta o en *Actualizar datos*):
-
-- **Meta mensual ACV (MXN)** y **meta de unidades Fiscal nuevo**: solo para esa persona; mientras existan, mandan sobre las del archivo general. La tarjeta muestra “(manual)”.
-- **Días hábiles del mes**: aplica a todo el equipo; vacío = se calculan solos con los festivos de México (1 ene, 1.er lunes de feb, 3.er lunes de mar, 1 may, 16 sep, 3.er lunes de nov, 25 dic).
-- **Usar la del archivo** quita los valores manuales y vuelve a la hoja *Check* del archivo general (si no hay meta en el archivo se usa $99,900).
-
-Antes de guardar se ve una vista previa de cómo quedan el porcentaje, la proyección y la meta diaria.
-
-## Librerías
-
-- [SheetJS 0.18.5](https://sheetjs.com) para leer Excel y ODS (CDN de cdnjs).
-- [ExcelJS 4.4.0](https://github.com/exceljs/exceljs) para descargar la malla en Excel (se carga solo al usarla).
+Los datos se guardan solo en el navegador de cada persona; no se suben a ningún servidor.

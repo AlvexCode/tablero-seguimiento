@@ -311,6 +311,7 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:sticky;height:auto;z-index:10;padding:10px 12px}.side nav{flex-direction:row;overflow-x:auto;margin-top:6px}.side nav a{flex:none}.side .foot{display:none}.brand small{display:none}.navh{display:none!important}.search{order:-1;flex-basis:100%;max-width:none}}
 @media(max-width:700px){.s3,.s4,.s5,.s6{grid-column:span 12}#mkpis{order:-2}.mnowc{order:-1}.mb{grid-template-columns:5.6em minmax(0,1fr)}}
 @media(max-width:600px){table.stk{font-size:13px}.stk thead{display:none}.stk tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stk td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:8.5em;text-align:start}.stk td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stk td:empty{display:none}.sum .acts{margin-left:0}.brow{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}.simr{grid-template-columns:minmax(0,1fr) 4.5em}.simr input{grid-column:1/-1;grid-row:2}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:4px}}
+#cTeam td:first-child,#cProj td:first-child,#cInc td:first-child{min-width:15em}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
@@ -328,6 +329,7 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
   <a href="#plan">Plan de cierre</a>
   <a href="#seguimientos">Seguimientos <b id="nAtr" hidden></b></a>
   <a href="#ventas">Ventas</a>
+  <a href="#comision">Comisiones</a>
   <a href="#malla">Malla de turnos</a>
   <a href="#pausa">Pausa activa</a>
   </div>
@@ -382,6 +384,9 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
 
  <!-- SEGUIMIENTOS -->
  <section class="page" id="p-seguimientos" hidden>
+  <div class="card" style="margin-bottom:14px"><h3>Carga tus seguimientos <small id="sInfo">Reporte del flujo de trabajo del CRM (.xls) · reemplaza al anterior</small></h3>
+   <div class="drop updrop" data-in="sFile" tabindex="0" role="button" aria-label="Elegir reporte de seguimientos"><b>Suelta aquí tu reporte de seguimientos o toca para elegirlo</b><span class="sub">Solo se guarda en tu tablero; si el archivo es de otra persona, no se carga.</span></div>
+   <input type="file" id="sFile" class="upin" data-log="sLog" multiple accept=".xls,.xlsx,.ods,.csv,.txt,.htm,.html" hidden><div id="sLog" style="font-size:14px;margin-top:8px"></div></div>
   <div class="grid" style="margin-bottom:14px">
    <div class="card s5"><h3>Calendario <small>Toca un día</small></h3><div id="cal"></div></div>
    <div class="card s7"><h3>Tu agenda <small>Atrasados y próximos días · toca un cliente</small></h3><div class="upc" id="upc"></div></div>
@@ -413,20 +418,39 @@ button.lost{border-color:rgba(255,77,109,.6);color:#ff9aac}
   <div class="card s12"><h3>Detalle de ventas <small id="vcount"></small></h3><div class="scroll" id="mine"></div></div>
  </section>
 
+ <!-- COMISIONES -->
+ <section class="page grid" id="p-comision" hidden>
+  <div class="kpis" id="ckpis"></div>
+  <div class="card s12"><h3>Tu comisión de Siigo Fiscal <small id="cMeSub">Según la tabla de pagos de diciembre</small></h3><div id="cMe"></div></div>
+  <div class="card s12"><h3>Comisiones del equipo · hoy <small>Básico = Pyme y Empresarial · Premium = Corporativo y Despachos · solo fiscal tipo Nuevo</small></h3><div class="scroll" id="cTeam"></div></div>
+  <div class="card s12"><h3>Proyección al cierre del mes <small>Unidades y ACV de otros al ritmo actual: valor a hoy ÷ días hábiles al corte × días hábiles del mes</small></h3><div class="scroll" id="cProj"></div></div>
+  <div class="card s12"><h3>Incentivo semanal Élite Fiscal <small>Fiscal tipo Nuevo por semana (fecha de reporte) · bono por acumulado del mes</small></h3><div class="scroll" id="cInc"></div></div>
+  <div class="card s6"><h3>Tabla de comisiones · COP</h3><div class="scroll" id="cTab"></div></div>
+  <div class="card s6"><h3>Cómo se paga</h3><ul class="sub" style="margin:0;padding-left:18px;line-height:1.7">
+   <li><b>Mensuales:</b> tarifa fija desde la primera venta ($20,000 Básico · $40,000 Premium) y no suben el tramo.</li>
+   <li><b>Semestral + anual:</b> se acumulan por categoría para elegir el tramo; la tarifa aplica a todas esas unidades (no es progresiva).</li>
+   <li><b>Otros productos:</b> se pagan solo desde <b>5 fiscales semestrales/anuales</b> (Básico + Premium). Pago = ACV de otros × % del tramo × 210.</li>
+   <li><b>Incentivo semanal:</b> desde 4 fiscales nuevos en la semana ($137,000), 5–7 ($320,000), 8 o más ($630,000). Bono de $500,000 con 12 o más en el mes.</li>
+   <li>El ranking del equipo va primero por ventas de Siigo Fiscal y luego por ACV.</li></ul></div>
+ </section>
+
  <!-- EQUIPO -->
  <section class="page grid" id="p-inicio" hidden>
-  <div class="card s12" id="gCard"><h3><span><span class="step">1</span>Archivo general del equipo</span><small id="gInfo">Ventas, metas y malla de turnos</small></h3>
-   <div class="drop" id="gDrop" tabindex="0" role="button" aria-label="Elegir archivo general"><b>Suelta aquí el archivo general o toca para elegirlo</b><span class="sub">El archivo de ventas del mes (.ods, .xlsx, .xls o .csv) con las hojas de ventas, metas (Check) y malla. Actualízalo cada día o semana.</span></div>
+  <div class="card s12" id="gCard"><h3><span><span class="step">1</span>Reporte de ventas del equipo</span><small id="gInfo">Ventas, metas y malla de turnos</small></h3>
+   <div class="drop" id="gDrop" tabindex="0" role="button" aria-label="Elegir archivo general"><b>Suelta aquí el reporte de ventas o toca para elegirlo</b><span class="sub">El archivo de ventas del mes (.ods, .xlsx o .csv) tal como te lo comparten, o el REPORTE DE VENTAS de diciembre. Con solo cargarlo se actualizan el equipo, el ranking, la proyección y las comisiones.</span></div>
    <input type="file" id="gFile" multiple accept=".xls,.xlsx,.ods,.csv,.txt" hidden>
    <div id="gLog" style="font-size:14px;margin-top:8px"></div></div>
   <div class="kpis" id="tkpis"></div>
   <div class="card s12"><h3><span><span class="step">2</span>Elige tu nombre para entrar a tu tablero</span><small>Verás solo tu información</small></h3><div class="people" id="people"></div></div>
   <div class="card s12"><h3>Cumplimiento y proyección del equipo <small>Barra: logrado · marca naranja: proyección · el ancho total es 100 % de la meta o más</small></h3><div class="bars" id="teamBars"></div></div>
-  <div class="card s12"><h3>Tabla del equipo</h3><div class="scroll" id="rank"></div></div>
+  <div class="card s12"><h3>Ranking del equipo <small>Primero ventas de Siigo Fiscal, luego ACV</small></h3><div class="scroll" id="rank"></div></div>
  </section>
 
  <!-- MALLA -->
  <section class="page" id="p-malla" hidden>
+  <div class="card" style="margin-bottom:14px"><h3>Carga la malla de turnos <small id="mInfo">Hoja de turnos del equipo · reemplaza a la anterior</small></h3>
+   <div class="drop updrop" data-in="mFile" tabindex="0" role="button" aria-label="Elegir malla de turnos"><b>Suelta aquí la malla de turnos o toca para elegirla</b><span class="sub">El archivo con la hoja de malla (columnas Fecha, Ejecutivo y franjas de 15 minutos).</span></div>
+   <input type="file" id="mFile" class="upin" data-log="mLog" multiple accept=".xls,.xlsx,.ods,.csv,.txt" hidden><div id="mLog" style="font-size:14px;margin-top:8px"></div></div>
   <div class="card alcard" id="alCard"><div class="alh"><div><h3 style="margin:0">Alertas de tu malla</h3><p class="sub" id="alMode"></p></div><div class="alnx" id="alNext"></div></div>
    <div class="alc"><button class="pri" id="alOn" aria-pressed="false">Activar alertas</button>
     <label class="slc">Avisarme antes<select id="alPre"><option value="0">Solo al cambiar</option><option value="2">2 min antes</option><option value="5">5 min antes</option><option value="10">10 min antes</option><option value="15">15 min antes</option></select></label>
@@ -499,9 +523,9 @@ function parseSeg(rows){
   return out.length?out:null;
 }
 function parseVentas(rows){
-  const hi=findHeader(rows,h=>h.includes('ejecutivo')&&h.some(x=>x.startsWith('acv'))&&h.includes('producto'));if(hi<0)return null;
+  const hi=findHeader(rows,h=>(h.includes('ejecutivo')||h.includes('asesor'))&&h.some(x=>x.startsWith('acv'))&&h.includes('producto'));if(hi<0)return null;
   const h=rows[hi].map(norm);
-  const c={fr:col(h,'fecha de reporte','fecha'),ej:col(h,'ejecutivo'),rfc:col(h,'rfc'),pe:col(h,'pedido'),fp:col(h,'fecha de pago'),mo:col(h,'modalidad contratada'),pr:col(h,'producto'),de:col(h,'detalle de producto'),acv:col(h,x=>x.startsWith('acv')),gr:col(h,'grupo'),per:col(h,'periodicidad'),ti:col(h,'tipo'),ob:col(h,'observacion'),va:col(h,'validacion')};
+  const c={fr:col(h,'fecha de reporte','fecha reporte','fecha'),ej:col(h,'ejecutivo','asesor'),rfc:col(h,'rfc'),pe:col(h,'pedido'),fp:col(h,'fecha de pago'),mo:col(h,'modalidad contratada'),pr:col(h,'producto'),de:col(h,'detalle de producto','detalle prod.','detalle prod'),acv:col(h,x=>x.startsWith('acv')),gr:col(h,'grupo','categoria ticket'),per:col(h,'periodicidad'),ti:col(h,'tipo'),ob:col(h,'observacion'),va:col(h,'validacion')};
   const out=[];
   for(const r of rows.slice(hi+1)){
     const ej=txt(r[c.ej]);const fr=toISO(r[c.fr])||toISO(r[c.fp]);if(!ej||!fr)continue;
@@ -517,6 +541,12 @@ function parseCheck(rows){
   const out=[];
   for(const r of rows.slice(hi+1)){const n=txt(r[c.as]);if(!n||/^total/i.test(n))break;out.push({n,metaDia:toNum(r[c.md]),metaMes:toNum(r[c.mm]),acum:toNum(r[c.ac]),dReal:toNum(r[c.dr]),dTot:toNum(r[c.dt]),nov:c.nv>=0?txt(r[c.nv]):''})}
   return out.length?{corte,rows:out}:null;
+}
+function parseListas(rows){
+  const hi=findHeader(rows,h=>h.includes('asesor')&&h.includes('meta')&&h.includes('novedad'));if(hi<0)return null;
+  const h=rows[hi].map(norm),c={as:h.indexOf('asesor'),me:h.indexOf('meta'),nv:h.indexOf('novedad'),el:h.indexOf('equipo elite')};
+  const out=[];for(const r of rows.slice(hi+1)){const n=txt(r[c.as]);if(!n)break;out.push({n,metaDia:0,metaMes:toNum(r[c.me])||99900,acum:0,dReal:0,dTot:0,nov:c.nv>=0?txt(r[c.nv]):'',elite:c.el>=0?txt(r[c.el]):''})}
+  return out.length?{corte:'',rows:out}:null;
 }
 function parseMalla(rows){
   const hi=findHeader(rows,h=>h.includes('ejecutivo')&&h.includes('fecha'));if(hi<0)return null;
@@ -538,7 +568,7 @@ function detectAll(sheets){
     const rows=s.rows||[];
     if(!res.seg){const v=parseSeg(rows);if(v)res.seg=v}
     if(!res.ventas){const v=parseVentas(rows);if(v)res.ventas=v}
-    if(!res.check){const v=parseCheck(rows);if(v)res.check=v}
+    if(!res.check){const v=parseCheck(rows)||parseListas(rows);if(v)res.check=v}
     if(!res.malla){const v=parseMalla(rows);if(v)res.malla=v}
     if(!res.recurso){const v=recursoOf(rows);if(v)res.recurso=v}
   }
@@ -988,20 +1018,70 @@ function renderVentas(){
   const mv=vf.slice().sort((a,b)=>b.fr.localeCompare(a.fr));$('vcount').textContent=mv.length+(mv.length===1?' línea · ':' líneas · ')+money(acv);
   $('mine').innerHTML=mv.length?`<table class="stk"><thead><tr><th>Fecha</th><th>RFC</th><th>Producto</th><th>Detalle</th><th>Modalidad</th><th>Tipo</th><th class="n">ACV</th></tr></thead><tbody>${mv.map(x=>`<tr><td style="white-space:nowrap">${esc(fmtL(x.fr))}</td><td>${esc(x.rfc)}</td><td><b>${esc(x.prod)}</b></td><td>${esc(x.det)}</td><td>${esc(x.mod.replace(/_/g,' '))}</td><td>${esc(x.tipo||'—')}</td><td class="n">${esc(money(x.acv))}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Sin ventas con esos filtros.</div>';
 }
-function teamNames(){const m=new Map();ventasAll().forEach(v=>m.set(norm(v.ej),v.ej));(S.check?S.check.rows:[]).forEach(r=>m.set(norm(r.n),r.n));(S.malla?S.malla.rows:[]).forEach(r=>m.set(norm(r.ej),r.ej));return [...m.values()].sort((a,b)=>a.localeCompare(b))}
+/* ---------- comisiones Siigo Fiscal (tabla de diciembre) ---------- */
+const TEAM0=[['Yuly Andrea Gutierrez Rodriguez',''],['Jizeth Paola Peña Sanchez',''],['Juan Felipe Rueda Galarza',''],['Maria Nicol Izquierdo Posada',''],['Yesica Maria Sanchez Lozano',''],['Valeria Isabel Gimenez Torcates',''],['Esneilys Jovana Guzman Delgado',''],['Jina Alejandra Cano Cepeda',''],['Lilia Astrid Matiz Barrera',''],['Sara Michelle Muskus Barreto',''],['Yised Nathalia Ramos Barba',''],['Pedro Pablo Castellano Gil',''],['Thalia Fernanda Caro Alvarado','Incapacidad'],['Lina Mayury Gamez','Vacaciones']];
+const COM={tr:[[1,40000,103000,0],[2,42000,107000,0],[3,49000,125000,0],[4,56000,143000,0],[5,91000,232000,.03],[6,105000,268000,.03],[7,119000,304000,.04],[8,133000,340000,.04],[9,147000,376000,.04],[10,161000,412000,.04],[11,182000,465000,.05],[16,211000,537000,.06]],mb:20000,mp:40000,piso:5,cambio:210,inc:[[4,137000],[5,320000],[8,630000]],bonoU:12,bono:500000};
+const BAS=['fiscal pyme','fiscal empresarial'],PRE=['fiscal corporativo','fiscal despachos'];
+const tramo=n=>{let r=null;for(const t of COM.tr)if(n>=t[0])r=t;return r};
+const isFisc=x=>norm(x.prod)==='siigo_fiscal'||norm(x.prod)==='siigo fiscal';
+const cop=n=>'$'+Math.round(n).toLocaleString('es-CO');
+function eliteOf(p){const ck=S.check&&S.check.rows.find(r=>same(r.n,p));return ck&&ck.elite?ck.elite:'Sí'}
+function units(p){const v=ventasDe(p).filter(x=>norm(x.tipo)==='nuevo'),u={bm:0,bs:0,ba:0,pm:0,ps:0,pa:0};
+  v.forEach(x=>{const d=norm(x.det),per=norm(x.per),g=BAS.includes(d)?'b':PRE.includes(d)?'p':'';if(!g)return;const k=g+(per.startsWith('mens')?'m':per.startsWith('sem')?'s':per.startsWith('anu')?'a':'');if(k in u)u[k]++});return u}
+function comm(u,otrosAcv){
+  const bSA=u.bs+u.ba,pSA=u.ps+u.pa,sa=bSA+pSA,tb=tramo(bSA),tp=tramo(pSA),to=tramo(sa);
+  const bM=u.bm*COM.mb,bS=bSA&&tb?bSA*tb[1]:0,pM=u.pm*COM.mp,pS=pSA&&tp?pSA*tp[2]:0;
+  const pctO=sa>=COM.piso&&to?to[3]:0,pagoO=otrosAcv*pctO*COM.cambio,fiscal=bM+bS+pM+pS;
+  return {...u,bSA,pSA,sa,bM,bS,pM,pS,fiscal,pctO,otrosAcv,pagoO,falta:Math.max(0,COM.piso-sa),tb:tb?tb[1]:0,tp:tp?tp[2]:0};
+}
+function incOf(p){const wk=weeks(),hab=diasInfo().hab,v=ventasDe(p).filter(x=>isFisc(x)&&norm(x.tipo)==='nuevo');
+  const per=wk.map(w=>{const n=v.filter(x=>w.days.includes(dayKey(x.fr,hab))).length;let pay=0;for(const t of COM.inc)if(n>=t[0])pay=t[1];return {k:w.k,n,pay}});
+  const tot=per.reduce((a,x)=>a+x.n,0),bono=tot>=COM.bonoU?COM.bono:0,pot=per.reduce((a,x)=>a+x.pay,0)+bono,el=eliteOf(p);
+  return {per,tot,bono,pot,aut:norm(el)==='si'?pot:0,el};
+}
+function comDe(p){
+  const di=diasInfo(),v=ventasDe(p),u=units(p),otros=v.filter(x=>!isFisc(x)&&x.prod).reduce((a,x)=>a+x.acv,0);
+  const hoy=comm(u,otros),k=di.tot/di.tr,uP={};for(const key in u)uP[key]=Math.floor(u[key]*k);
+  const proy=comm(uP,otros*k),inc=incOf(p);
+  return {hoy,proy,inc,total:hoy.fiscal+hoy.pagoO+inc.aut,totalP:proy.fiscal+proy.pagoO+inc.aut,fiscN:v.filter(isFisc).length};
+}
+function renderComision(){
+  const p=persona(),names=teamNames();
+  if(!S.ventas){$('ckpis').innerHTML='<div class="empty" style="grid-column:1/-1">Sube el reporte de ventas en Equipo para ver las comisiones.</div>';['cMe','cTeam','cProj','cInc'].forEach(x=>$(x).innerHTML='');$('cTab').innerHTML=tabTramos();return}
+  const R=names.map(n=>({n,...comDe(n)}));
+  const me=R.find(r=>same(r.n,p));
+  const tF=R.reduce((a,r)=>a+r.hoy.fiscal,0),tO=R.reduce((a,r)=>a+r.hoy.pagoO,0),tI=R.reduce((a,r)=>a+r.inc.aut,0),tP=R.reduce((a,r)=>a+r.totalP,0),act=R.filter(r=>r.hoy.sa>=COM.piso).length;
+  $('ckpis').innerHTML=kpi('Comisión fiscal del equipo',cop(tF),R.reduce((a,r)=>a+r.hoy.sa,0)+' S/A · '+R.reduce((a,r)=>a+r.hoy.bm+r.hoy.pm,0)+' mensuales','var(--pink)')+kpi('Pago de otros',cop(tO),act+' de '+R.length+' activaron el piso de 5','var(--cyan)')+kpi('Incentivo autorizado',cop(tI),'semanal + bono','var(--orange)')+kpi('Total proyectado al cierre',cop(tP),'al ritmo actual','var(--green)');
+  if(me){const h=me.hoy,pr=me.proy,nb=COM.tr.find(t=>t[0]>h.bSA),np=COM.tr.find(t=>t[0]>h.pSA);
+    $('cMe').innerHTML=`<div class="st">${stat('Comisión fiscal hoy',cop(h.fiscal))}${stat('Pago otros hoy',cop(h.pagoO))}${stat('Incentivo autorizado',cop(me.inc.aut))}${stat('Total a hoy',cop(me.total))}${stat('Proyectado al cierre',cop(me.totalP))}</div>
+    <p class="sub" style="margin:10px 0 0">${h.sa>=COM.piso?`Ya activaste el pago de otros al <b>${pct(h.pctO)}</b> con ${h.sa} fiscales semestrales/anuales.`:`Te faltan <b>${h.falta}</b> fiscales semestrales/anuales para activar el pago de otros (llevas ${h.sa}).`}
+    ${h.bSA===0?` Tu primera Básico S/A paga ${cop(COM.tr[0][1])} y la primera Premium S/A ${cop(COM.tr[0][2])}.`:(nb?` Básico: con ${nb[0]} S/A la tarifa sube a ${cop(nb[1])} por unidad.`:'')}${h.pSA>0&&np?` Premium: con ${np[0]} S/A sube a ${cop(np[2])} por unidad.`:''}
+    Al ritmo actual cerrarías con ${pr.sa} S/A${pr.sa>=COM.piso?' y comisionarías otros al '+pct(pr.pctO):''}.</p>`}
+  else $('cMe').innerHTML='<div class="empty">Elige tu nombre en Equipo para ver tu detalle.</div>';
+  const sorted=R.slice().sort((a,b)=>b.fiscN-a.fiscN||b.total-a.total);
+  const row=(r,x,tot)=>`<tr ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td>${same(r.n,p)?'<b>'+esc(r.n)+'</b>':esc(r.n)}</td><td class="n">${x.bm}</td><td class="n">${x.bs}</td><td class="n">${x.ba}</td><td class="n">${x.pm}</td><td class="n">${x.ps}</td><td class="n">${x.pa}</td><td class="n">${esc(cop(x.fiscal))}</td><td class="n">${x.sa}</td><td class="n">${esc(pct(x.pctO))}</td><td class="n">${esc(money(x.otrosAcv))}</td><td class="n">${esc(cop(x.pagoO))}</td><td class="n">${esc(cop(r.inc.aut))}</td><td class="n"><b>${esc(cop(tot))}</b></td><td>${x.sa>=COM.piso?'<span class="tag" style="color:var(--green)">Comisiona otros</span>':'Faltan '+x.falta+' S/A'}</td></tr>`;
+  const head=`<thead><tr><th>Ejecutivo</th><th class="n">Bás. mens.</th><th class="n">Bás. sem.</th><th class="n">Bás. anual</th><th class="n">Prem. mens.</th><th class="n">Prem. sem.</th><th class="n">Prem. anual</th><th class="n">Comisión fiscal</th><th class="n">Fiscal S/A</th><th class="n">% otros</th><th class="n">ACV otros (MXN)</th><th class="n">Pago otros</th><th class="n">Incentivo</th><th class="n">Total COP</th><th>Piso otros</th></tr></thead>`;
+  $('cTeam').innerHTML=`<table class="stk">${head}<tbody>${sorted.map(r=>row(r,r.hoy,r.total)).join('')}</tbody></table>`;
+  $('cProj').innerHTML=`<table class="stk">${head}<tbody>${sorted.map(r=>row(r,r.proy,r.totalP)).join('')}</tbody></table>`;
+  const wk=weeks();
+  $('cInc').innerHTML=`<table class="stk"><thead><tr><th>Ejecutivo</th><th>Élite</th>${wk.map(w=>`<th class="n">Sem. ${fmt(w.days[0])}</th>`).join('')}<th class="n">Acumulado</th><th class="n">Bono</th><th class="n">Potencial</th><th class="n">Autorizado</th><th class="n">Faltan para bono</th></tr></thead><tbody>${sorted.map(r=>`<tr ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td>${esc(r.n)}</td><td>${esc(r.inc.el)}</td>${r.inc.per.map(x=>`<td class="n">${x.n}${x.pay?' · '+esc(cop(x.pay)):''}</td>`).join('')}<td class="n">${r.inc.tot}</td><td class="n">${esc(cop(r.inc.bono))}</td><td class="n">${esc(cop(r.inc.pot))}</td><td class="n"><b>${esc(cop(r.inc.aut))}</b></td><td class="n">${Math.max(0,COM.bonoU-r.inc.tot)}</td></tr>`).join('')}</tbody></table>`;
+  $('cTab').innerHTML=tabTramos();
+}
+function tabTramos(){return `<table class="stk"><thead><tr><th class="n">S/A desde</th><th class="n">Básico COP/unidad</th><th class="n">Premium COP/unidad</th><th class="n">% otros</th></tr></thead><tbody>${COM.tr.map(t=>`<tr><td class="n">${t[0]}</td><td class="n">${cop(t[1])}</td><td class="n">${cop(t[2])}</td><td class="n">${pct(t[3])}</td></tr>`).join('')}<tr><td>Mensual</td><td class="n">${cop(COM.mb)}</td><td class="n">${cop(COM.mp)}</td><td class="n">—</td></tr></tbody></table><p class="sub" style="margin:8px 0 0">Piso para otros: ${COM.piso} fiscales S/A · cambio fijo ${COM.cambio}.</p>`}
+function teamNames(){const m=new Map();ventasAll().forEach(v=>m.set(norm(v.ej),v.ej));(S.check?S.check.rows:[]).forEach(r=>m.set(norm(r.n),r.n));(S.malla?S.malla.rows:[]).forEach(r=>m.set(norm(r.ej),r.ej));if(!S.check)TEAM0.forEach(([n])=>m.set(norm(n),n));return [...m.values()].sort((a,b)=>a.localeCompare(b))}
 const ini=n=>n.split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
 function renderEquipo(){
   const p=persona(),names=teamNames();
   $('gInfo').textContent=S.ventas?`Cargado: ${S.ventas.file||'archivo general'} · ventas al ${fmt(ventasAll().map(x=>x.fr).sort().pop())}`:'Ventas, metas y malla de turnos';
   $('people').innerHTML=names.length?names.map(n=>{const x=S.ventas?calc(n):null;return `<button class="person" data-p="${esc(n)}"><span class="av" style="background:${same(n,p)?'var(--siigo)':'var(--violet)'}">${esc(ini(n))}</span><span class="nm">${esc(n)}</span>${x?`<span class="mt">${esc(pct(x.p))} de la meta · ${esc(kmoney(x.acv))}</span><span class="meter"><i style="width:${Math.min(100,x.p*100)}%"></i></span>`:'<span class="mt">Entrar</span>'}</button>`}).join(''):'<div class="empty" style="grid-column:1/-1">Primero sube el archivo general: de ahí salen los nombres del equipo.</div>';
   if(!S.ventas){$('tkpis').innerHTML='';$('teamBars').innerHTML='<div class="empty">Sube el archivo general para ver al equipo.</div>';$('rank').innerHTML='';return}
-  const R=names.map(n=>{const x=calc(n),ck=S.check&&S.check.rows.find(r=>same(r.n,n));return {n,...x,nov:ck?ck.nov:''}}).sort((a,b)=>b.p-a.p);
+  const R=names.map(n=>{const x=calc(n),ck=S.check&&S.check.rows.find(r=>same(r.n,n)),t0=TEAM0.find(t=>same(t[0],n));return {n,...x,nov:ck?ck.nov:(t0?t0[1]:''),cm:comDe(n)}}).sort((a,b)=>b.fisc-a.fisc||b.acv-a.acv);
   const tA=R.reduce((a,r)=>a+r.acv,0),tM=R.filter(r=>!r.nov).reduce((a,r)=>a+r.meta,0)||1,tP=R.reduce((a,r)=>a+r.proy,0),di=diasInfo(),onT=R.filter(r=>r.pp>=1).length;
   $('tkpis').innerHTML=kpi('ACV del equipo',money(tA),pct(tA/tM)+' de '+money(tM),'var(--blue)')+kpi('Proyección del equipo',pct(tP/tM),money(tP)+' · corte '+fmt(di.ref),tP>=tM?'var(--green)':'var(--orange)')+kpi('Ventas del mes',String(R.reduce((a,r)=>a+r.v.length,0)),R.reduce((a,r)=>a+r.fiscN,0)+' Fiscal nuevo','var(--violet)')+kpi('En camino a la meta',onT+' de '+R.length,'proyección ≥ 100 %',onT?'var(--green)':'var(--red)');
   const mx=Math.max(1,...R.map(r=>Math.max(r.p,r.pp)));
   $('teamBars').innerHTML=R.map(r=>`<button class="brow" data-pp="${esc(r.n)}" style="grid-template-columns:minmax(0,14em) minmax(0,1fr) 9em"><span class="l" style="font-weight:${same(r.n,p)?700:500}">${esc(r.n)}</span><span class="bt" style="height:20px"><i style="width:${r.p/mx*100}%;background:${same(r.n,p)?'var(--g2)':'var(--g1)'};color:var(--pink)"></i><span class="mk" style="left:${Math.min(r.pp/mx*100,99.5)}%;background:var(--orange)"></span><span class="mk" style="left:${100/mx}%;background:var(--ink);opacity:.5"></span></span><span class="v">${esc(pct(r.p))} → ${esc(pct(r.pp))}</span></button>`).join('');
   const q=v=>v>=1?'Q1':v>=.8?'Q2':v>=.6?'Q3':'Q4';
-  $('rank').innerHTML=`<table class="stk"><thead><tr><th class="n">#</th><th>Ejecutivo</th><th class="n">ACV</th><th class="n">% meta</th><th class="n">Proyección</th><th class="n">Ventas</th><th class="n">Ticket</th><th class="n">Fiscal nuevo</th><th>Cuartil</th></tr></thead><tbody>${R.map((r,i)=>`<tr class="trow" data-pp="${esc(r.n)}" ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td class="n">${i+1}</td><td>${same(r.n,p)?'<b>'+esc(r.n)+'</b>':esc(r.n)}${r.nov?` <span class="tag">${esc(r.nov)}</span>`:''}</td><td class="n">${esc(money(r.acv))}</td><td class="n">${esc(pct(r.p))}</td><td class="n">${esc(pct(r.pp))}</td><td class="n">${r.v.length}</td><td class="n">${esc(money(r.tk))}</td><td class="n">${r.fiscN}</td><td>${q(r.pp)}</td></tr>`).join('')}</tbody></table><p class="sub" style="margin:8px 0 0">Cuartil por proyección: Q1 ≥ 100 %, Q2 ≥ 80 %, Q3 ≥ 60 %, Q4 menos.</p>`;
+  $('rank').innerHTML=`<table class="stk"><thead><tr><th class="n">#</th><th>Ejecutivo</th><th class="n">ACV</th><th class="n">% meta</th><th class="n">Proyección</th><th class="n">Ventas</th><th class="n">Ticket</th><th class="n">Ventas fiscal</th><th class="n">Fiscal S/A</th><th class="n">Comisión hoy COP</th><th>Cuartil</th></tr></thead><tbody>${R.map((r,i)=>`<tr class="trow" data-pp="${esc(r.n)}" ${same(r.n,p)?'style="background:rgba(255,61,154,.14)"':''}><td class="n">${i+1}</td><td>${same(r.n,p)?'<b>'+esc(r.n)+'</b>':esc(r.n)}${r.nov?` <span class="tag">${esc(r.nov)}</span>`:''}</td><td class="n">${esc(money(r.acv))}</td><td class="n">${esc(pct(r.p))}</td><td class="n">${esc(pct(r.pp))}</td><td class="n">${r.v.length}</td><td class="n">${esc(money(r.tk))}</td><td class="n">${r.fisc}</td><td class="n">${r.cm.hoy.sa}</td><td class="n">${esc(cop(r.cm.total))}</td><td>${q(r.pp)}</td></tr>`).join('')}</tbody></table><p class="sub" style="margin:8px 0 0">Ranking: primero ventas de Siigo Fiscal y luego ACV. Cuartil por proyección: Q1 ≥ 100 %, Q2 ≥ 80 %, Q3 ≥ 60 %, Q4 menos.</p>`;
 }
 
 /* ---------- malla ---------- */
@@ -1085,7 +1165,7 @@ async function mallaExcel(){
 }
 
 /* ---------- general ---------- */
-const PAGES={inicio:'Equipo',resumen:'Resumen',plan:'Plan de cierre',seguimientos:'Seguimientos',ventas:'Ventas',malla:'Malla de turnos',pausa:'Pausa activa'};
+const PAGES={inicio:'Equipo',resumen:'Resumen',plan:'Plan de cierre',seguimientos:'Seguimientos',ventas:'Ventas',comision:'Comisiones',malla:'Malla de turnos',pausa:'Pausa activa'};
 function route(){let v=PAGES[location.hash.slice(1)]?location.hash.slice(1):(CUR?'resumen':'inicio');if(!CUR&&v!=='inicio')v='inicio';
   $('navp').hidden=!CUR;$('bAl').hidden=!CUR;$('bSwap').hidden=!CUR;$('pchip').hidden=!CUR;$('bUp').hidden=!CUR||v==='inicio';if(v==='inicio')$('up').hidden=true;$('chips').hidden=v==='inicio';Object.keys(PAGES).forEach(x=>$('p-'+x).hidden=x!==v);
   document.querySelectorAll('#nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));$('ptitle').textContent=PAGES[v];
@@ -1098,7 +1178,7 @@ function chips(){const L={prod:'Producto',grupo:'Grupo',day:'Día',origen:'Orige
   $('chips').innerHTML=on.map(k=>`<button class="chip" data-c="${k}">${L[k]}: ${esc(k==='day'?fmt(F[k]):k==='av'?F[k]+' %':k==='age'?AGES.find(a=>a[0]===F[k])[1]:F[k])} ✕</button>`).join('')+(on.length>1?'<button class="chip clear" data-c="*">Quitar filtros</button>':'')}
 function header(){const parts=[];if(S.seg)parts.push('seguimientos '+fmt(S.seg.at));if(S.ventas)parts.push('ventas al '+fmt(ventasAll().map(x=>x.fr).sort().pop()));if(S.malla)parts.push('malla '+fmt(S.malla.rows[0].f)+'–'+fmt(S.malla.rows.map(x=>x.f).sort().pop()));
   $('hmeta').textContent='Hoy '+fmt(HOY)+(parts.length?' · datos: '+parts.join(' · '):' · sin datos cargados');$('who').textContent=CUR?CUR.split(' ').slice(0,2).join(' '):'Siigo Aspel'}
-function renderAll(){header();chips();renderResumen();renderPlan();renderSeg();renderVentas();renderEquipo();renderMalla();
+function renderAll(){header();chips();renderResumen();renderPlan();renderSeg();renderVentas();renderEquipo();renderMalla();renderComision();upInfo();
   $('dsets').innerHTML=[['seg','Tus seguimientos',S.seg&&S.seg.rows.length+' registros'],['ventas','Ventas del equipo',S.ventas&&S.ventas.rows.length+' líneas'],['check','Metas por asesor',S.check&&S.check.rows.length+' asesores'],['malla','Malla de turnos',S.malla&&S.malla.rows.length+' filas']].map(([k,l,n])=>`<div class="dset ${S[k]?'ok':''}"><b>${l}</b>${S[k]?esc(n)+' · '+esc(fmt(S[k].at)):'<span class="sub">Sin cargar</span>'}</div>`).join('');
   try{localStorage.setItem('tab_ui',JSON.stringify({fecha:$('fecha').value,hasta:$('hasta').checked,vw:VW}))}catch(e){}
 }
@@ -1110,6 +1190,14 @@ $('bUp').addEventListener('click',()=>{$('up').hidden=!$('up').hidden});
 $('drop').addEventListener('click',()=>$('file').click());
 $('drop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
 $('file').addEventListener('change',e=>{if(e.target.files.length)handleFiles([...e.target.files]);e.target.value=''});
+function upInfo(){if($('sInfo'))$('sInfo').textContent=S.seg?`Cargado: ${S.seg.file||'reporte'} · ${S.seg.rows.length} registros · ${fmt(S.seg.at)}`:'Reporte del flujo de trabajo del CRM (.xls) · reemplaza al anterior';
+  if($('mInfo'))$('mInfo').textContent=S.malla?`Cargada: ${S.malla.file||'malla'} · ${S.malla.rows.length} filas · ${fmt(S.malla.at)}`:'Hoja de turnos del equipo · reemplaza a la anterior'}
+document.querySelectorAll('.updrop').forEach(dz=>{const inp=$(dz.dataset.in);
+  dz.addEventListener('click',()=>inp.click());dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+  ['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+  ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+  dz.addEventListener('drop',e=>{if(e.dataTransfer.files.length)handleFiles([...e.dataTransfer.files],inp.dataset.log)});
+  inp.addEventListener('change',e=>{if(e.target.files.length)handleFiles([...e.target.files],inp.dataset.log);e.target.value=''})});
 $('gDrop').addEventListener('click',()=>$('gFile').click());
 $('gDrop').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('gFile').click()}});
 $('gFile').addEventListener('change',e=>{if(e.target.files.length)handleFiles([...e.target.files],'gLog');e.target.value=''});
