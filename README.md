@@ -94,6 +94,25 @@ Antes de guardar se ve una vista previa de cómo quedan el porcentaje, la proyec
   - No incluye el incentivo semanal ni el bono.
 - **Descargar Excel:** genera un libro con las hojas Equipo, Categorías, Presupuesto, Mis ventas y Mis seguimientos.
 
+## Página de Comisiones
+
+- **Resumen:** total a ganar en COP, Siigo Fiscal, otros productos y meta fiscal.
+- **Siigo Fiscal:** detalle Básico y Premium por mensual, semestral y anual, con la tarifa aplicada.
+- **¿De dónde sale tu comisión?:** barra con lo que aporta Básico, Premium y otros productos.
+- **Escalera de tarifas:** marca el tramo actual y dice cuánto ganarías con una venta más.
+- **Simulador:** suma ventas hipotéticas y muestra la nueva comisión.
+- **Ventas Siigo Fiscal del mes:** dice si cada venta cuenta o no, y por qué.
+- **Comisiones del equipo:** barras por ejecutivo.
+- **Parámetros de comisión (editables):** cambio a COP, tarifas mensuales, tabla semestral/anual, tramos de otros, meta fiscal y presupuesto por categoría.
+
+## Meta ACV por categoría
+
+La meta ACV sale siempre de la categoría de tiempo del asesor. Las categorías del equipo ya vienen cargadas y se pueden cambiar en *Equipo → Categorías y presupuesto*. Solo quien no tiene categoría usa la meta de la hoja Check.
+
+## Malla
+
+Lee la malla con la columna "Ejecutivo" o "Asesor", con o sin "Día semana". Toma la cédula de la columna "Documento". Códigos: O, A, I, E/ENT, S, D, R y X (no disponible).
+
 ## Librerías
 
 - [SheetJS 0.18.5](https://sheetjs.com) para leer Excel y ODS (CDN de cdnjs).
