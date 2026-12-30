@@ -94,6 +94,34 @@ Antes de guardar se ve una vista previa de cómo quedan el porcentaje, la proyec
   - No incluye el incentivo semanal ni el bono.
 - **Descargar Excel:** genera un libro con las hojas Equipo, Categorías, Presupuesto, Mis ventas y Mis seguimientos.
 
+## Página Equipo (dashboard)
+
+Es un solo tablero y cada elemento abre su detalle al tocarlo:
+- **Barra superior:** mes y corte, selector "Entrar a mi tablero" y botones Excel, Categorías y Archivo.
+- **4 indicadores con anillo:** Fiscal S/A del equipo, ACV del equipo, proyección de cierre y comisiones del equipo.
+- **Podio Siigo Fiscal:** los 3 primeros por Fiscal semestral/anual.
+- **Top del equipo:** ordenado por Fiscal S/A y luego ACV, con puntos de avance a 5, barra de ACV y botón Entrar.
+- **Gráficos:** mezcla Siigo Fiscal, ventas por día y ACV por producto.
+- **Tabla completa:** queda plegada al final.
+
+## Plan de cierre (estrategia automática)
+
+Se recalcula con los datos cargados:
+- Días hábiles que quedan y estado (en ruta, cerca o en riesgo).
+- Tarjetas de Fiscal S/A, ACV, ACV necesario por día frente al ritmo actual, y comisión estimada con lo que ganarías al cumplir la meta fiscal.
+- Acciones recomendadas en orden de impacto: Fiscal primero, cerrar los 80 %, convertir los 30 %, recuperar atrasados, subir el ticket y usar el bloque de seguimientos de la malla.
+- Meta por cada día restante, en ACV y en Fiscal S/A.
+
+Debajo siguen el simulador y el orden de llamadas.
+
+## Plantillas y skills
+
+- **Plantillas:** propuesta comercial + cotización, venta cruzada, distribuidor y creación de clientes Synergy.
+- **Campos:** se llenan en casillas y el texto queda listo para copiar.
+- **Edición:** cada plantilla se puede editar y guardar en tu tablero, o restaurar la original. Usa {LLAVES} para los campos.
+- **Mis datos:** el nombre de la firma y el teléfono se llenan solos.
+- **Skills y líneas de transferencia:** buscador y botones para copiar el skill o el número. Marca nuestro skill y los que son solo para el asesor.
+
 ## Página de Comisiones
 
 - **Resumen:** total a ganar en COP, Siigo Fiscal, otros productos y meta fiscal.
