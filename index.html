@@ -603,6 +603,8 @@ body{background:radial-gradient(1200px 500px at 50% -220px,rgba(79,140,255,.06),
 .card h3{color:#b7c0cc!important}
 nav a[aria-current=page]{box-shadow:inset 3px 0 0 #4f8cff!important;background:rgba(79,140,255,.10)!important}
 button.pri{background:#3b6fe0!important}button.pri:hover{background:#2f5ec4!important}
+.st div{min-width:0;overflow:hidden}
+.st b{font:650 18px Inter,sans-serif!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stk td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications"]}</script>
@@ -1299,7 +1301,7 @@ function drill(kind,val){if(teamDrill(kind,val))return;
       <label class="slc">Cambiar avance<select class="avsel c${esc(a)}" data-id="${esc(r.id)}">${lv.map(v=>`<option value="${esc(v)}" ${a===v?'selected':''}>${esc(v)} % ${esc(AVN[v]||'')}</option>`).join('')}</select></label>
       <div class="acts2"><button class="pri" data-copy="${esc(r.tel)}" data-msg="Teléfono copiado">Copiar teléfono</button><button data-copy="${esc(r.id)}" data-msg="ID copiado">Copiar ID</button><button data-copy="${esc(ficha)}" data-msg="Ficha copiada">Copiar ficha</button></div>`);return}
   if(kind==='person'){const x=calc(val),ck=S.check&&S.check.rows.find(r=>same(r.n,val));
-    openDw('EQUIPO',val,ck&&ck.nov?'Novedad: '+ck.nov:'Cumplimiento del mes',`<div class="st">${stat('ACV',money(x.acv))}${stat('% meta',pct(x.p))}${stat('Proyección',pct(x.pp))}${stat('Ventas',String(x.v.length))}${stat('Ticket',money(x.tk))}${stat('Fiscal S/A',x.fiscN+' de '+unidDe(val)+(x.fiscN>=unidDe(val)?' ✓':''))}${stat('Meta ACV',money(x.meta)+(catDe(val)?' · cat. '+catDe(val):''))}${stat('Comisión',cop(comision(val).total))}</div><h4>ACV por producto</h4>${miniBars(aggBy(x.v,'prod'),'var(--violet)')}<div class="acts2"><button class="pri" data-enter="${esc(val)}">Entrar a su tablero</button></div>`);return}
+    openDw('EQUIPO',val,ck&&ck.nov?'Novedad: '+ck.nov:'Cumplimiento del mes',`<div class="st">${stat('ACV',money(x.acv))}${stat('% meta',pct(x.p))}${stat('Proyección',pct(x.pp))}${stat('Ventas',String(x.v.length))}${stat('Ticket',money(x.tk))}${stat('Fiscal S/A',x.fiscN+' de '+unidDe(val)+(x.fiscN>=unidDe(val)?' ✓':''))}${stat('Meta ACV',money(x.meta))}${stat('Comisión',cop(comision(val).total))}</div><h4>ACV por producto</h4>${miniBars(aggBy(x.v,'prod'),'var(--violet)')}<div class="acts2"><button class="pri" data-enter="${esc(val)}">Entrar a su tablero</button></div>`);return}
   if(kind==='editmeta'){const mf=metaFile(CUR),src=metaSrc(CUR),di=diasInfo(),m=S.metam||{};
     openDw('META · '+(CUR||'').split(' ')[0].toUpperCase(),'Editar mi meta',src==='manual'?'Estás usando una meta manual':src==='categoría'?'Tu meta sale de tu categoría de tiempo':src==='archivo'?'Estás usando la meta del archivo general':'No hay meta en el archivo: se usa $99,900 por defecto',
      `<div class="st">${stat('Meta en uso',money(metaDe(CUR)))}${stat('Del archivo',mf?money(mf):'—')}${stat('Categoría',catDe(CUR)?'Cat. '+catDe(CUR):'—')}</div>
