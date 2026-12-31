@@ -17,7 +17,7 @@ Para volver al equipo o entrar como otra persona: **Cambiar de persona** (en el 
 |---|---|
 | **Resumen** | Conclusiones automáticas, tarjetas con cambio frente a la carga anterior, ventas diarias + acumulado contra la meta, medidor de cumplimiento, embudo por avance, origen y antigüedad del atraso. |
 | **Plan de cierre** | Simulador: porcentaje de cierre por nivel de avance y ticket promedio → cierre estimado del mes, ventas que faltan y cobertura del pipeline. Orden de llamadas sugerido. |
-| **Seguimientos** | Calendario y agenda, vista **por día** (tira de días) o **por avance** (tarjetas 0/5/30/80 % con atrasados y de hoy, y lista agrupada por avance), filtro de avance que se combina con fecha y estado, buscador, mover/cerrar, cambio de avance y copia de IDs o de la tabla para Excel. |
+| **Seguimientos** | Arriba, el tablero por prioridad: tarjetas, gráfica circular de maduración y lista de clientes (rojo más de 90 días, amarillo de 60 a 90, verde menos de 60). Al tocar un cliente se ve su detalle y se modifica. Abajo, el calendario y la agenda. |
 | **Ventas** | ACV por producto, grupo y modalidad, filtro por semana y detalle de ventas. |
 | **Malla de turnos** | Vista diaria: selector de día, línea de tiempo con el bloque actual resaltado y su avance, “Ahora y lo que sigue”, tiempo por actividad y la semana completa en cuadrícula (toca un día para verlo). Descarga en PNG y Excel con el formato oficial de la hoja de turnos. |
 | **Pausa activa** | Respiración guiada de un minuto. |
@@ -29,9 +29,9 @@ Al tocar una barra o un día del gráfico se filtran las demás visualizaciones;
 ## Funciones inteligentes
 
 - **Buscador (Ctrl + K):** encuentra clientes por nombre, ID o teléfono, ventas por RFC o producto, personas del equipo y páginas. Entiende atajos como “atrasados”, “hoy”, “80”, “meta”, “fiscal”, “malla” o “equipo”.
-- **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren un panel lateral con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
-- **Mover o cerrar seguimientos:** en la ficha de cada cliente (o con el botón *Mover / cerrar* de la tabla) puedes moverlo a mañana, a dos días, a una semana o a la fecha que elijas (sin fines de semana ni festivos), o cerrarlo como *Cerré la venta* o *Cerrado sin venta*, con una nota opcional. Atrasados, calendario, agenda y prioridades se recalculan al instante; los cerrados se ven en la pestaña *Cerrados* y se pueden reabrir. Cuando subes un reporte nuevo del CRM, si el CRM ya cambió la fecha de ese seguimiento o ya no aparece, manda lo del CRM.
-- **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, rosa: hoy, azul: programado) y la agenda muestra los atrasados y los próximos días.
+- **Clic = detalle:** las tarjetas, las conclusiones, los anillos, las barras, los días del gráfico, el calendario, los clientes y las personas del equipo abren una ventana emergente con el detalle y acciones rápidas (copiar teléfono, ID o ficha del cliente; cambiar avance; entrar al tablero de una persona). Se cierra con ✕ o Esc.
+- **Mover o cerrar seguimientos:** en la ficha de cada cliente puedes moverlo a mañana, a dos días, a una semana o a la fecha que elijas (sin fines de semana ni festivos), o cerrarlo como *Cerré la venta* o *Cerrado sin venta*, con una nota opcional. Atrasados, calendario, agenda y prioridades se recalculan al instante; los cerrados se ven en la pestaña *Cerrados* y se pueden reabrir. Cuando subes un reporte nuevo del CRM, si el CRM ya cambió la fecha de ese seguimiento o ya no aparece, manda lo del CRM.
+- **Calendario y agenda:** en Seguimientos, el calendario marca cuántos seguimientos hay por día (rojo: atrasado, azul: hoy y programado) y la agenda muestra los atrasados y los próximos días.
 
 ## Alertas de la malla
 
@@ -47,6 +47,7 @@ Las alertas se programan solas con la malla del día de la persona elegida; cada
 
 Se cargan con **Actualizar datos** (puedes arrastrar varios a la vez). Cada archivo se identifica por sus columnas:
 
+- **Seguimientos del equipo**: Excel con `ID`, `Recurso`, `Cuenta: Nit`, `Creado`, `Fecha inicio` y `Avance negociación`, en una o varias hojas.
 - **Seguimientos del CRM**: exportación `.xls` del flujo de trabajo (columnas `Fecha`, `Fecha inicio`, `ID`, `Cuenta`, `Libre: Texto 7` = avance, `Libre: Texto 2` = origen…).
 - **Ventas**: hoja con `Ejecutivo`, `Fecha de Reporte`, `Producto`, `ACV / ANUAL`, `Grupo`, `Tipo`…
 - **Metas**: hoja con `Asesor`, `Meta`, `Al corte`, `Días hábiles real/total`.
@@ -89,19 +90,17 @@ Antes de guardar se ve una vista previa de cómo quedan el porcentaje, la proyec
 - **Pesos colombianos:** el ACV se muestra en COP con un cambio fijo de 210 por MXN.
 - **Comisión en COP:** se calcula con las tarifas de la hoja *Ventas_por_ejecutivo*:
   - Mensual: $20.000 Básico y $40.000 Premium.
-  - Semestral y anual: la tarifa depende de cuántas unidades vendió.
+  - Semestral y anual: se paga desde la primera y la tarifa por unidad sube según cuántas vendió. Básico y Premium se cuentan por separado.
   - Otros productos: desde 5 fiscales semestrales o anuales, al 3 %, 4 %, 5 % o 6 % del ACV × 210.
   - No incluye el incentivo semanal ni el bono.
 - **Descargar Excel:** genera un libro con las hojas Equipo, Categorías, Presupuesto, Mis ventas y Mis seguimientos.
 
 ## Página Equipo (dashboard)
 
-Es un solo tablero y cada elemento abre su detalle al tocarlo:
 - **Barra superior:** mes y corte, selector "Entrar a mi tablero" y botones Excel, Categorías y Archivo.
-- **4 indicadores con anillo:** Fiscal S/A del equipo, ACV del equipo, proyección de cierre y comisiones del equipo.
-- **Podio Siigo Fiscal:** los 3 primeros por Fiscal semestral/anual.
-- **Top del equipo:** ordenado por Fiscal S/A y luego ACV, con puntos de avance a 5, barra de ACV y botón Entrar.
-- **Gráficos:** mezcla Siigo Fiscal, ventas por día y ACV por producto.
+- **Tarjetas:** ACV, cumplimiento, proyección, Fiscal S/A, ventas, ticket y Fiscal por día. Al tocar una, las gráficas de la página muestran esa métrica; "Volver a la vista general" las regresa.
+- **Mezcla Siigo Fiscal:** gráfica circular por ejecutivo, con Básico, Premium y mensual, y la meta en línea punteada.
+- **Top, comparación con la meta, barras por día, mapa de calor y productos:** al tocar una persona, un día, una celda o un producto se abre su detalle en una ventana emergente.
 - **Tabla completa:** queda plegada al final.
 
 ## Plan de cierre (estrategia automática)
